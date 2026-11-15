@@ -1,0 +1,15 @@
+# Python 生成文件
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 数据库（当前数据在 ~/.finance-cli/data.db，这里作为兜底）
+*.db
+*.sqlite3
+
+# macOS
+.DS_Store

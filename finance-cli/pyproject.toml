@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-cli"
+version = "0.1.0"
+description = "一个用 Streamlit + SQLite 写成的网页记账工具"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = [
+    "watchdog",   # 文件监听，改代码时 Streamlit 自动刷新（可选）
+]
