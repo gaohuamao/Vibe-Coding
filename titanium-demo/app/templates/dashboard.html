@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">总览 · Overview</span>
+  <h1>钛合金制造 · 系统集成驾驶舱</h1>
+  <p>ERP / MES / WMS / QMS / 主数据 五系统打通 · 数据实时流转 · 一键可跑通全流程</p>
+</div>
+
+<div class="note">
+  演示主线：<b>销售订单</b> → 生产工单 → 熔炼/锻造/轧制/热处理/机加工 <b>报工追溯</b> → 成分/力学/无损 <b>检验</b> → <b>质保书</b> → 成品入库 → 发货出库。
+  点击右上角「▶ 一键跑通演示」可自动生成完整链路。
+</div>
+
+<div class="grid grid-3" style="margin-bottom:18px;">
+  <div class="card kpi"><span class="k">销售订单</span><span class="v">{{ kpis.orders }}</span></div>
+  <div class="card kpi"><span class="k">在产工单</span><span class="v">{{ kpis.work_orders }}</span></div>
+  <div class="card kpi"><span class="k">库存条目</span><span class="v">{{ kpis.inventory }}</span></div>
+  <div class="card kpi"><span class="k">质保书（MTC）</span><span class="v accent2">{{ kpis.mtc }}</span></div>
+  <div class="card kpi"><span class="k">追溯节点</span><span class="v">{{ kpis.trace }}</span></div>
+  <div class="card kpi"><span class="k">检验合格率</span><span class="v">{{ kpis.pass_rate if kpis.pass_rate is not none else '—' }}{{ '%' if kpis.pass_rate is not none }}</span></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>各厂区工单量 <span class="tag">多厂区</span></h3>
+    {% if plant_wo %}
+    <div class="bars">
+      {% for p in plant_wo %}
+      <div class="bar-row">
+        <span>{{ p.plant }}</span>
+        <span class="bar"><i class="{{ 'bronze' if loop.first }}" style="width: {{ (p.c / plant_wo[0].c * 100)|round }}%;"></i></span>
+        <span class="mono">{{ p.c }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">暂无工单</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>各牌号订单量 <span class="tag">牌号</span></h3>
+    {% if grade_orders %}
+    <div class="bars">
+      {% for g in grade_orders %}
+      <div class="bar-row">
+        <span class="mono">{{ g.grade_code }}</span>
+        <span class="bar"><i style="width: {{ (g.c / grade_orders[0].c * 100)|round }}%;"></i></span>
+        <span class="mono">{{ g.c }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">暂无订单</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-top:18px;">
+  <div class="card">
+    <h3>最近订单 <span class="tag">ERP</span></h3>
+    {% if orders %}
+    <table>
+      <thead><tr><th>订单号</th><th>客户</th><th>牌号</th><th>规格</th><th>数量</th><th>状态</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td class="mono">{{ o.order_no }}</td>
+          <td>{{ o.customer }}</td>
+          <td class="mono">{{ o.grade_code }}</td>
+          <td>{{ o.spec_name }}</td>
+          <td>{{ o.qty_kg }} kg</td>
+          <td><span class="badge {{ 'ok' if o.status == '已发货' else 'accent' }}">{{ o.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">暂无订单，点右上角「一键跑通演示」或到「订单 ERP」录入</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>最近集成事件 <span class="tag">总线</span></h3>
+    {% if events %}
+    <div>
+      {% for e in events %}
+      <div class="event">
+        <span class="ts">{{ e.ts[5:16] }}</span>
+        <span class="flow">{{ e.source }} → {{ e.target }}</span>
+        <span class="payload">{{ e.kind }} · {{ e.payload }}</span>
+        <span class="status badge {{ 'ok' if e.status == '成功' else 'warn' }}">{{ e.status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">暂无事件</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

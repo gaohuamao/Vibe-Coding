@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# 递归渲染后代子树 #}
+{% macro render_children(children, level) %}
+  {% for child in children %}
+  <div style="margin-left: {{ level * 26 }}px; padding: 6px 0; border-left: 2px solid var(--rule); padding-left: 14px;">
+    <span class="trace-node">
+      <span class="t">{{ child.node.node_type }}</span>
+      <span class="n">{{ child.node.node_no }}</span>
+      <span class="hint" style="font-size:11px;">{{ child.node.qty_kg }} kg</span>
+    </span>
+    {{ render_children(child.children, level + 1) }}
+  </div>
+  {% endfor %}
+{% endmacro %}
+
+<div class="page-head">
+  <span class="kicker">追溯 · Traceability</span>
+  <h1>批次追溯链（正 / 反向）</h1>
+  <p>输入炉号 / 批号 / 成品批号，追溯从「炉号 → 锻造批 → 轧制批 → 热处理批 → 成品批」的完整链路。支持合批、分切。</p>
+</div>
+
+<div class="card" style="margin-bottom:18px;">
+  <h3>选择追溯号</h3>
+  <form method="get" action="/trace" class="field-grid" style="grid-template-columns: 1fr auto; max-width: 720px;">
+    <div class="field">
+      <label>追溯号</label>
+      <select name="node" required>
+        <option value="" disabled {{ 'selected' if not node }}>请选择…</option>
+        {% for n in nodes %}
+        <option value="{{ n.node_no }}" {{ 'selected' if n.node_no == node }}>{{ n.node_no }} · {{ n.node_type }} · {{ n.grade_code }} {{ n.spec_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field"><button class="btn" type="submit">查看追溯链</button></div>
+  </form>
+</div>
+
+{% if view %}
+<div class="card">
+  <h3>追溯结果</h3>
+  {% set target = view.target %}
+  <div class="note">
+    {% if view.ancestors %}
+      <b>反向追溯</b>：由「{{ target.node_no }}」向上可追到原料/炉次源头（共 {{ view.ancestors|length }} 个上游节点）。
+    {% else %}
+      <b>正向追溯</b>：由「{{ target.node_no }}」向下可追到成品批与发货去向。
+    {% endif %}
+    {% if mtc %}&nbsp;·&nbsp;已出具质保书 <b class="mono">{{ mtc.mtc_no }}</b>（{{ mtc.summary }}）。{% endif %}
+  </div>
+
+  <div style="margin-top:8px;">
+    {% for a in view.ancestors %}
+    <div style="margin-left: {{ loop.index0 * 26 }}px; padding: 6px 0; border-left: 2px solid var(--rule); padding-left: 14px;">
+      <span class="trace-node">
+        <span class="t">{{ a.node_type }}</span>
+        <span class="n">{{ a.node_no }}</span>
+        <span class="hint" style="font-size:11px;">{{ a.qty_kg }} kg</span>
+      </span>
+    </div>
+    {% endfor %}
+
+    <div style="margin-left: {{ view.ancestors|length * 26 }}px; padding: 6px 0; border-left: 2px solid var(--accent2); padding-left: 14px;">
+      <span class="trace-node target">
+        <span class="t">{{ target.node_type }}（当前）</span>
+        <span class="n">{{ target.node_no }}</span>
+        <span class="hint" style="font-size:11px;">{{ target.grade_code }} · {{ target.spec_name }} · {{ target.qty_kg }} kg</span>
+      </span>
+    </div>
+
+    {{ render_children(view.tree.children, view.ancestors|length + 1) }}
+  </div>
+</div>
+{% else %}
+<div class="card"><div class="empty">选择追溯号后展示完整链路。没有数据时可点右上角「一键跑通演示」。</div></div>
+{% endif %}
+{% endblock %}

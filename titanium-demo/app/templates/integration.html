@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">集成总线 · Integration Bus</span>
+  <h1>系统间事件日志</h1>
+  <p>每次跨系统数据流转都会在此落一条事件 —— 这是"系统打通"的可视化证据。</p>
+</div>
+
+<div class="card">
+  {% if events %}
+  <table>
+    <thead><tr><th>时间</th><th>来源 → 目标</th><th>事件类型</th><th>内容</th><th>状态</th></tr></thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td class="mono" style="white-space:nowrap;">{{ e.ts }}</td>
+        <td class="mono" style="white-space:nowrap;">{{ e.source }} → {{ e.target }}</td>
+        <td class="mono">{{ e.kind }}</td>
+        <td>{{ e.payload }}</td>
+        <td><span class="badge {{ 'ok' if e.status == '成功' else 'warn' }}">{{ e.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">暂无事件。点右上角「一键跑通演示」跑一遍完整流程。</div>
+  {% endif %}
+</div>
+{% endblock %}

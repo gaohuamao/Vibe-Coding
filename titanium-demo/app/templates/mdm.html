@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">主数据 · MDM</span>
+  <h1>主数据（所有系统的"共同语言"）</h1>
+  <p>牌号 / 规格 / 标准 / 检验项 / 工艺路线 —— 五套系统共用同一套主数据，一处维护、全局一致。</p>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>牌号 Grade</h3>
+    <table>
+      <thead><tr><th>牌号</th><th>对应合金</th><th>类别</th></tr></thead>
+      <tbody>
+        {% for g in grades %}
+        <tr><td class="mono">{{ g.code }}</td><td>{{ g.name }}</td><td>{{ g.category }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>规格 Spec</h3>
+    <table>
+      <thead><tr><th>规格</th><th>类型</th><th>尺寸</th></tr></thead>
+      <tbody>
+        {% for s in specs %}
+        <tr><td>{{ s.name }}</td><td>{{ s.kind }}</td><td>{{ s.dims }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>标准 Standard</h3>
+    <table>
+      <thead><tr><th>标准号</th><th>名称</th></tr></thead>
+      <tbody>
+        {% for s in standards %}
+        <tr><td class="mono">{{ s.code }}</td><td>{{ s.name }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>工艺路线 Routing</h3>
+    <div class="trace-chain">
+      {% for step in routing_steps %}
+        <span class="trace-node"><span class="t">工序 {{ loop.index }}</span><span class="n">{{ step }}</span></span>
+        {% if not loop.last %}<span class="trace-arrow">→</span>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px;">
+  <h3>检验项（TC4 模板）<span class="tag">QMS 判定依据</span></h3>
+  <table>
+    <thead><tr><th>编码</th><th>检验项</th><th>类别</th><th>单位</th><th>判定标准</th></tr></thead>
+    <tbody>
+      {% for it in items %}
+      <tr>
+        <td class="mono">{{ it.code }}</td>
+        <td>{{ it.name }}</td>
+        <td>{{ it.category }}</td>
+        <td>{{ it.unit or '—' }}</td>
+        <td class="mono">
+          {% if it.val_type == 'text' %}等于「{{ it.pass_value }}」
+          {% elif it.min_val is not none and it.max_val is not none %}{{ it.min_val }} ~ {{ it.max_val }}
+          {% elif it.min_val is not none %}≥ {{ it.min_val }}
+          {% elif it.max_val is not none %}≤ {{ it.max_val }}
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

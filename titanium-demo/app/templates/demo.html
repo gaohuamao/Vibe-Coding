@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">一键演示 · Demo Run</span>
+  <h1>演示已完成 ✅</h1>
+  <p>下面就是刚才「一键跑通」在 ERP / MES / WMS / QMS / 主数据 之间自动执行的完整过程。</p>
+</div>
+
+{% if order %}
+<div class="card" style="margin-bottom:18px;">
+  <h3>本次演示跑通的链路</h3>
+  <div class="timeline">
+    <div class="tl-step">
+      <span class="tl-num">1</span>
+      <div class="tl-body">
+        <h4>销售订单创建 <span class="sys">· ERP</span></h4>
+        <p><span class="mono">{{ order.order_no }}</span> · {{ order.customer }} · {{ order.grade_code }} {{ order.spec_name }} · {{ order.qty_kg }} kg · {{ order.plant }}</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="tl-num">2</span>
+      <div class="tl-body">
+        <h4>生产工单自动下发 <span class="sys">· ERP → MES</span></h4>
+        <p>订单保存后，系统自动生成工单 <span class="mono">{{ wo.wo_no }}</span>（对应"订单在 ERP、进度在车间脑子里"这个断点，现在自动流转）。</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="tl-num">3</span>
+      <div class="tl-body">
+        <h4>原料收货入库 <span class="sys">· WMS</span></h4>
+        <p>海绵钛 + Al-V 中间合金 自动收货入库：
+          {% for r in receipts %}{{ r.item_name }}({{ r.batch_no or r.item_no }}){% if not loop.last %}、{% endif %}{% endfor %}。</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="tl-num">4</span>
+      <div class="tl-body">
+        <h4>五道工序报工 + 生成追溯号 <span class="sys">· MES</span></h4>
+        <p>熔炼→锻造→轧制→热处理→机加工 逐道报工，自动生成追溯链（可支持合批/分切）：</p>
+        <div class="trace-chain" style="margin-top:10px;">
+          {% for n in chain %}
+            <span class="trace-node"><span class="t">{{ n.node_type }}</span><span class="n">{{ n.node_no }}</span></span>
+            {% if not loop.last %}<span class="trace-arrow">→</span>{% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="tl-num">5</span>
+      <div class="tl-body">
+        <h4>检验全部合格 + 出具质保书 <span class="sys">· MES → QMS</span></h4>
+        <p>报工完工自动触发成分/力学/无损检验，全部合格后自动出具质保书 <span class="mono">{{ mtc.mtc_no if mtc else '—' }}</span>（MTC），并按主数据判定标准逐项判定。</p>
+      </div>
+    </div>
+    <div class="tl-step">
+      <span class="tl-num bronze">6</span>
+      <div class="tl-body">
+        <h4>成品入库 + 发货出库 <span class="sys">· QMS → WMS → ERP</span></h4>
+        <p>合格成品自动入库；发货单 <span class="mono">{{ ship.ship_no if ship else '—' }}</span> 出库冲减库存，订单状态变为「已发货」。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <a class="card" style="text-align:center;font-weight:700;" href="/trace?node={{ lot }}">🔍 查看完整追溯树</a>
+  <a class="card" style="text-align:center;font-weight:700;" href="/integration">📋 查看集成日志</a>
+  <a class="card" style="text-align:center;font-weight:700;" href="/">📊 返回总览看板</a>
+  <form method="post" action="/demo/reset" onsubmit="return confirm('确定清空全部演示数据？（主数据会保留）')" style="margin:0;">
+    <button class="card" type="submit" style="width:100%;text-align:center;font-weight:700;color:var(--warn);cursor:pointer;border:1px dashed var(--warn);background:#fff;">🗑 清空业务数据（保留主数据）</button>
+  </form>
+</div>
+
+<div class="note" style="margin-top:18px;">
+  想换个视角再体验一遍？可以<b>清空数据后重新跑</b>（删除 <code>data/titanium_demo.db</code> 再重启），或直接到各系统页面<b>手动逐步操作</b>：订单 ERP 建单 → 生产 MES 报工 → 质量 QMS 检验 → 订单 ERP 发货。
+</div>
+{% else %}
+<div class="card">
+  <div class="empty">暂无演示结果。请点击右上角「▶ 一键跑通演示」。</div>
+</div>
+{% endif %}
+{% endblock %}

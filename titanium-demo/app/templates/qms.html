@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">质量 · QMS</span>
+  <h1>成分 / 力学 / 无损 检验与质保书</h1>
+  <p>报工完工自动触发检验任务；录入实测值后按主数据判定标准自动判合格/不合格；全部合格自动出具<b>质保书（MTC）</b>并成品入库。</p>
+</div>
+
+<div class="card" style="margin-bottom:18px;">
+  <h3>检验录入（按判定标准自动判级）</h3>
+  {% if pending %}
+  <form method="post" action="/qms/inspect">
+    <div class="field" style="max-width:360px;margin-bottom:14px;">
+      <label>检验任务</label>
+      <select name="task_no" required>
+        {% for t in pending %}
+        <option value="{{ t.task_no }}">{{ t.task_no }} · 成品批 {{ t.lot_no }} · {{ t.grade_code }} {{ t.spec_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="grid grid-3">
+      {% for it in items %}
+      <div class="field">
+        <label>{{ it.code }} · {{ it.name }}（{{ it.category }}{% if it.unit %}，{{ it.unit }}{% endif %}）</label>
+        {% if it.val_type == 'text' %}
+          <select name="m_{{ it.code }}"><option>合格</option><option>不合格</option></select>
+        {% else %}
+          <input name="m_{{ it.code }}" type="number" step="any" required
+                 placeholder="{% if it.min_val is not none and it.max_val is not none %}{{ it.min_val }} ~ {{ it.max_val }}{% elif it.min_val is not none %}≥ {{ it.min_val }}{% elif it.max_val is not none %}≤ {{ it.max_val }}{% endif %}">
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div style="margin-top:16px;"><button class="btn" type="submit">提交检验并判定</button></div>
+  </form>
+  {% else %}
+  <div class="empty">暂无待检验任务 —— 完成 MES 最后一道工序「机加工·精整」报工后自动生成。</div>
+  {% endif %}
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>检验任务</h3>
+    {% if tasks %}
+    <table>
+      <thead><tr><th>任务号</th><th>成品批</th><th>牌号/规格</th><th>状态</th></tr></thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td class="mono">{{ t.task_no }}</td>
+          <td class="mono">{{ t.lot_no }}</td>
+          <td>{{ t.grade_code }} · {{ t.spec_name }}</td>
+          <td><span class="badge {{ 'ok' if '合格' in t.status else ('warn' if '不合格' in t.status else 'neutral') }}">{{ t.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无检验任务</div>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>质保书（MTC）</h3>
+    {% if mtcs %}
+    <table>
+      <thead><tr><th>质保书号</th><th>成品批</th><th>牌号/规格</th><th>结论</th></tr></thead>
+      <tbody>
+        {% for m in mtcs %}
+        <tr>
+          <td class="mono">{{ m.mtc_no }}</td>
+          <td class="mono">{{ m.lot_no }}</td>
+          <td>{{ m.grade_code }} · {{ m.spec_name }}</td>
+          <td><span class="badge ok">合格</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无质保书</div>{% endif %}
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px;">
+  <h3>检验结果明细 <span class="tag">最近 40 条</span></h3>
+  {% if results %}
+  <table>
+    <thead><tr><th>任务号</th><th>检验项</th><th>类别</th><th>实测值</th><th>判定</th></tr></thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td class="mono">{{ r.task_no }}</td>
+        <td>{{ r.item_code }} · {{ r.item_name }}</td>
+        <td>{{ r.category }}</td>
+        <td class="mono">{{ r.measured }}{{ r.unit }}</td>
+        <td><span class="badge {{ 'ok' if r.verdict == '合格' else 'warn' }}">{{ r.verdict }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<div class="empty">暂无检验结果</div>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">生产 · MES</span>
+  <h1>工单执行与工序报工</h1>
+  <p>按工序报工，<b>自动生成追溯号</b>（炉号→锻造批→轧制批→热处理批→成品批）并链接成追溯链；最后一道工序完工自动触发 QMS 检验。</p>
+</div>
+
+<div class="card" style="margin-bottom:18px;">
+  <h3>工序报工（生成追溯号）</h3>
+  <form method="post" action="/mes/report" class="field-grid">
+    <div class="field"><label>生产工单</label>
+      <select name="wo_no" required>
+        {% for w in open_wos %}<option value="{{ w.wo_no }}">{{ w.wo_no }} · {{ w.grade_code }} {{ w.spec_name }}（{{ w.status }}）</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field"><label>工序</label>
+      <select name="step_name" required>
+        {% for s in routing_steps %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field"><label>数量（kg）</label><input name="qty_kg" type="number" step="0.1" required placeholder="1000"></div>
+    <div class="field"><label>工艺参数（可选）</label><input name="params" placeholder="如 电流 22kA / 加热 980℃"></div>
+    <div class="field"><button class="btn" type="submit">提交报工</button></div>
+  </form>
+  {% if not open_wos %}<p class="hint">暂无进行中的工单，请先到「订单 ERP」创建订单。</p>{% endif %}
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>生产工单 <span class="tag">MES</span></h3>
+    {% if work_orders %}
+    <table>
+      <thead><tr><th>工单号</th><th>牌号/规格</th><th>数量</th><th>状态</th></tr></thead>
+      <tbody>
+        {% for w in work_orders %}
+        <tr>
+          <td class="mono">{{ w.wo_no }}<br><span class="hint">{{ w.plant }}</span></td>
+          <td>{{ w.grade_code }} · {{ w.spec_name }}</td>
+          <td>{{ w.qty_kg }} kg</td>
+          <td><span class="badge {{ 'ok' if w.status == '已完工' else 'accent' }}">{{ w.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无工单</div>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>追溯节点 <span class="tag">最近</span></h3>
+    {% if nodes %}
+    <table>
+      <thead><tr><th>追溯号</th><th>类型</th><th>数量</th><th>工单</th></tr></thead>
+      <tbody>
+        {% for n in nodes %}
+        <tr>
+          <td class="mono">{{ n.node_no }}</td>
+          <td><span class="badge bronze">{{ n.node_type }}</span></td>
+          <td>{{ n.qty_kg }} kg</td>
+          <td class="mono">{{ n.wo_no }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无追溯节点</div>{% endif %}
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px;">
+  <h3>报工记录 <span class="tag">最近 30 条</span></h3>
+  {% if reports %}
+  <table>
+    <thead><tr><th>时间</th><th>工单</th><th>工序</th><th>追溯号</th><th>数量</th><th>参数</th></tr></thead>
+    <tbody>
+      {% for r in reports %}
+      <tr>
+        <td class="mono">{{ r.reported_at[5:16] }}</td>
+        <td class="mono">{{ r.wo_no }}</td>
+        <td>{{ r.step_name }}</td>
+        <td class="mono">{{ r.trace_no }}</td>
+        <td>{{ r.qty_kg }} kg</td>
+        <td class="hint">{{ r.params or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<div class="empty">暂无报工</div>{% endif %}
+</div>
+{% endblock %}

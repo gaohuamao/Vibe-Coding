@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中核特材 · 钛合金制造系统集成演示</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><span class="dot"></span>中核特材<small>钛合金制造系统集成</small></div>
+      <nav class="nav">
+        <a href="/" class="{{ 'active' if active == 'dashboard' }}">总览</a>
+        <a href="/mdm" class="{{ 'active' if active == 'mdm' }}">主数据</a>
+        <a href="/erp" class="{{ 'active' if active == 'erp' }}">订单 ERP</a>
+        <a href="/mes" class="{{ 'active' if active == 'mes' }}">生产 MES</a>
+        <a href="/wms" class="{{ 'active' if active == 'wms' }}">仓储 WMS</a>
+        <a href="/qms" class="{{ 'active' if active == 'qms' }}">质量 QMS</a>
+        <a href="/trace" class="{{ 'active' if active == 'trace' }}">追溯</a>
+        <a href="/integration" class="{{ 'active' if active == 'integration' }}">集成日志</a>
+      </nav>
+      <form method="post" action="/demo/run">
+        <button class="demo-btn" type="submit" title="一键跑通：订单→工单→报工→检验→质保书→入库→发货">▶ 一键跑通演示</button>
+      </form>
+      <form method="post" action="/demo/reset" onsubmit="return confirm('确定清空全部业务数据？（主数据：牌号/规格/标准/检验项/工艺路线 将保留）')">
+        <button class="reset-btn" type="submit" title="清空订单/工单/报工/追溯/检验/库存/日志，保留主数据">🗑 清空业务数据</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

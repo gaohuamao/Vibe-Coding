@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <span class="kicker">仓储 · WMS</span>
+  <h1>原料 / 半成品 / 成品 收发存</h1>
+  <p>原料收货入库、成品入库（检验合格后自动触发）、发货出库（ERP 发货自动冲减库存）。</p>
+</div>
+
+<div class="card" style="margin-bottom:18px;">
+  <h3>收货入库</h3>
+  <form method="post" action="/wms/receive" class="field-grid">
+    <div class="field"><label>物料号</label><input name="item_no" required placeholder="如 SP-001"></div>
+    <div class="field"><label>物料名称</label><input name="item_name" required placeholder="如 海绵钛"></div>
+    <div class="field"><label>类型</label>
+      <select name="item_type"><option>原料</option><option>半成品</option><option>成品</option></select>
+    </div>
+    <div class="field"><label>批次（可选）</label><input name="batch_no" placeholder="如 SP-001"></div>
+    <div class="field"><label>数量（kg）</label><input name="qty" type="number" step="0.1" required placeholder="950"></div>
+    <div class="field"><label>厂区</label>
+      <select name="plant">{% for p in plants %}<option>{{ p }}</option>{% endfor %}</select>
+    </div>
+    <div class="field"><label>库位（可选）</label><input name="location" placeholder="原料库"></div>
+    <div class="field"><button class="btn" type="submit">收货入库</button></div>
+  </form>
+</div>
+
+<div class="grid grid-3">
+  <div class="card">
+    <h3>当前库存</h3>
+    {% if inventory %}
+    <table>
+      <thead><tr><th>物料</th><th>类型</th><th>数量</th><th>库位</th></tr></thead>
+      <tbody>
+        {% for i in inventory %}
+        <tr>
+          <td class="mono">{{ i.item_no }}<br><span class="hint">{{ i.item_name }}</span></td>
+          <td><span class="badge {{ 'ok' if i.item_type == '成品' else ('accent' if i.item_type == '半成品' else 'neutral') }}">{{ i.item_type }}</span></td>
+          <td>{{ i.qty }} kg</td>
+          <td class="hint">{{ i.location }} · {{ i.plant }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无库存</div>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>收货记录</h3>
+    {% if receipts %}
+    <table>
+      <thead><tr><th>收货单</th><th>物料</th><th>数量</th></tr></thead>
+      <tbody>
+        {% for r in receipts %}
+        <tr><td class="mono">{{ r.receipt_no }}</td><td>{{ r.item_name }}<br><span class="hint mono">{{ r.batch_no or r.item_no }}</span></td><td>{{ r.qty }} kg</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无收货</div>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>出库记录</h3>
+    {% if outbounds %}
+    <table>
+      <thead><tr><th>出库单</th><th>物料</th><th>数量</th><th>去向</th></tr></thead>
+      <tbody>
+        {% for o in outbounds %}
+        <tr><td class="mono">{{ o.out_no }}</td><td class="mono">{{ o.item_no }}</td><td>{{ o.qty }} kg</td><td>{{ o.to_where }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="empty">暂无出库</div>{% endif %}
+  </div>
+</div>
+{% endblock %}
