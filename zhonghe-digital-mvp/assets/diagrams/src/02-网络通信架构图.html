@@ -1,0 +1,173 @@
+<!-- 多厂区网络通信架构图 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1240px; background: #fff; padding: 46px 44px 38px;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    color: #0e1a24; -webkit-font-smoothing: antialiased;
+  }
+  .kicker { font-size: 11px; letter-spacing: 0.16em; color: #b0763c; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 25px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .lede { font-size: 12.5px; color: #5c6a78; line-height: 1.75; max-width: 980px; margin-bottom: 8px; }
+
+  svg.topo { width: 100%; height: auto; display: block; margin-top: 10px; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    margin-top: 14px; padding: 14px 18px;
+    border: 1px solid #e6ebef; border-radius: 6px; background: #fbfcfd;
+  }
+  .lg { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: #5c6a78; }
+  .lg b { color: #33424f; font-weight: 600; }
+
+  .note {
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef2f5;
+    font-size: 10.5px; color: #8a949e; line-height: 1.85;
+  }
+  .note b { color: #5c6a78; }
+</style>
+</head>
+<body>
+
+  <div class="kicker">中核特材 · 信息部工作框架　/　P2 总体蓝图</div>
+  <h1>多厂区部署 · 网络通信架构</h1>
+  <p class="lede">一个主数据中心承载全部核心系统，三个厂区只放边缘机柜；每个厂区主备双链路接入，单条链路或单台设备故障不影响生产。对应机房方案 A（主厂区自建）+ E（副厂区边缘机柜）。</p>
+
+  <svg class="topo" viewBox="0 0 1160 452" xmlns="http://www.w3.org/2000/svg"
+       font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ================= 主数据中心 ================= -->
+    <rect x="330" y="0" width="500" height="170" rx="6" fill="#ffffff" stroke="#123f66" stroke-width="2"/>
+    <rect x="338" y="8" width="484" height="154" rx="4" fill="none" stroke="#123f66" stroke-width="1"
+          stroke-dasharray="5,4" opacity="0.28"/>
+    <path d="M330 6a6 6 0 0 1 6-6h488a6 6 0 0 1 6 6v28H330z" fill="#123f66"/>
+    <text x="580" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">
+      沈阳主数据中心 · 自建 B 级机房
+    </text>
+
+    <text x="580" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="#123f66">
+      ERP · MES · QMS · YMS · WMS · 主数据 · 集成总线
+    </text>
+
+    <g font-size="10" fill="#3a4854">
+      <rect x="348" y="68" width="150" height="26" rx="3" fill="#f3f8fc" stroke="#cfdde9"/>
+      <text x="423" y="85" text-anchor="middle">双路市电 + 柴发</text>
+      <rect x="504" y="68" width="150" height="26" rx="3" fill="#f3f8fc" stroke="#cfdde9"/>
+      <text x="579" y="85" text-anchor="middle">UPS N+1 · 15–30 min</text>
+      <rect x="660" y="68" width="150" height="26" rx="3" fill="#f3f8fc" stroke="#cfdde9"/>
+      <text x="735" y="85" text-anchor="middle">精密空调 · 冷热通道</text>
+
+      <rect x="348" y="100" width="150" height="26" rx="3" fill="#f3f8fc" stroke="#cfdde9"/>
+      <text x="423" y="117" text-anchor="middle">气体灭火 · 电磁屏蔽</text>
+      <rect x="504" y="100" width="150" height="26" rx="3" fill="#f3f8fc" stroke="#cfdde9"/>
+      <text x="579" y="117" text-anchor="middle">涉密物理隔离区</text>
+      <rect x="660" y="100" width="150" height="26" rx="3" fill="#f3f8fc" stroke="#cfdde9"/>
+      <text x="735" y="117" text-anchor="middle">虚拟化集群 + 备份</text>
+    </g>
+
+    <text x="580" y="147" text-anchor="middle" font-size="10" fill="#7b8794">
+      核心系统与数据库不出主厂区；涉密与生产网物理隔离
+    </text>
+
+    <!-- ================= 链路：主干（主/备并行） ================= -->
+    <line x1="574" y1="170" x2="574" y2="244" stroke="#123f66" stroke-width="2.4"/>
+    <line x1="586" y1="170" x2="586" y2="250" stroke="#b0763c" stroke-width="2" stroke-dasharray="7,5"/>
+
+    <line x1="180" y1="244" x2="980" y2="244" stroke="#123f66" stroke-width="2.4"/>
+    <line x1="180" y1="250" x2="980" y2="250" stroke="#b0763c" stroke-width="2" stroke-dasharray="7,5"/>
+
+    <g font-size="10.5">
+      <text x="602" y="200" fill="#123f66" font-weight="600">主链路 · 运营商专线　≥100 Mbps · 加密</text>
+      <text x="602" y="216" fill="#a2691f" font-weight="600">备链路 · SD-WAN / 5G　故障自动切换</text>
+    </g>
+
+    <!-- 冗余节点标记 -->
+    <circle cx="574" cy="244" r="3.4" fill="#123f66"/>
+    <circle cx="180" cy="244" r="3.4" fill="#123f66"/>
+    <circle cx="580" cy="244" r="3.4" fill="#123f66"/>
+    <circle cx="980" cy="244" r="3.4" fill="#123f66"/>
+
+    <!-- 到三个厂区的下引链路 -->
+    <g stroke-width="2.2">
+      <line x1="174" y1="250" x2="174" y2="282" stroke="#123f66"/>
+      <line x1="186" y1="250" x2="186" y2="282" stroke="#b0763c" stroke-width="1.9" stroke-dasharray="7,5"/>
+
+      <line x1="574" y1="250" x2="574" y2="282" stroke="#123f66"/>
+      <line x1="586" y1="250" x2="586" y2="282" stroke="#b0763c" stroke-width="1.9" stroke-dasharray="7,5"/>
+
+      <line x1="974" y1="250" x2="974" y2="282" stroke="#123f66"/>
+      <line x1="986" y1="250" x2="986" y2="282" stroke="#b0763c" stroke-width="1.9" stroke-dasharray="7,5"/>
+    </g>
+
+    <!-- ================= 三个边缘机柜 ================= -->
+    <g>
+      <rect x="15" y="282" width="330" height="166" rx="6" fill="#ffffff" stroke="#b0763c" stroke-width="1.8"/>
+      <path d="M15 288a6 6 0 0 1 6-6h318a6 6 0 0 1 6 6v24H15z" fill="#b0763c"/>
+      <text x="180" y="301" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">厂区 A · 边缘机柜</text>
+      <text x="180" y="330" text-anchor="middle" font-size="10.5" fill="#3a4854">边缘服务器（双机热备）· 工业交换机（双上行）</text>
+      <text x="180" y="350" text-anchor="middle" font-size="10.5" fill="#3a4854">防火墙 · 数采网关 · PDA 无线接入</text>
+      <line x1="45" y1="366" x2="315" y2="366" stroke="#eef2f5"/>
+      <text x="180" y="388" text-anchor="middle" font-size="10" fill="#a2691f" font-weight="600">断链本地缓存 ≥ 4h，恢复后自动补传</text>
+      <text x="180" y="408" text-anchor="middle" font-size="10" fill="#8a949e">本地只放边缘组件，核心系统集中在沈阳</text>
+      <text x="180" y="430" text-anchor="middle" font-size="9.5" fill="#b0763c">办公 / 生产 / 监控 三网隔离</text>
+    </g>
+
+    <g>
+      <rect x="415" y="282" width="330" height="166" rx="6" fill="#ffffff" stroke="#b0763c" stroke-width="1.8"/>
+      <path d="M415 288a6 6 0 0 1 6-6h318a6 6 0 0 1 6 6v24H415z" fill="#b0763c"/>
+      <text x="580" y="301" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">厂区 B · 边缘机柜</text>
+      <text x="580" y="330" text-anchor="middle" font-size="10.5" fill="#3a4854">边缘服务器（双机热备）· 工业交换机（双上行）</text>
+      <text x="580" y="350" text-anchor="middle" font-size="10.5" fill="#3a4854">防火墙 · 数采网关 · PDA 无线接入</text>
+      <line x1="445" y1="366" x2="715" y2="366" stroke="#eef2f5"/>
+      <text x="580" y="388" text-anchor="middle" font-size="10" fill="#a2691f" font-weight="600">断链本地缓存 ≥ 4h，恢复后自动补传</text>
+      <text x="580" y="408" text-anchor="middle" font-size="10" fill="#8a949e">本地只放边缘组件，核心系统集中在沈阳</text>
+      <text x="580" y="430" text-anchor="middle" font-size="9.5" fill="#b0763c">办公 / 生产 / 监控 三网隔离</text>
+    </g>
+
+    <g>
+      <rect x="815" y="282" width="330" height="166" rx="6" fill="#ffffff" stroke="#b0763c" stroke-width="1.8"/>
+      <path d="M815 288a6 6 0 0 1 6-6h318a6 6 0 0 1 6 6v24H815z" fill="#b0763c"/>
+      <text x="980" y="301" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">厂区 C · 边缘机柜</text>
+      <text x="980" y="330" text-anchor="middle" font-size="10.5" fill="#3a4854">边缘服务器（双机热备）· 工业交换机（双上行）</text>
+      <text x="980" y="350" text-anchor="middle" font-size="10.5" fill="#3a4854">防火墙 · 数采网关 · PDA 无线接入</text>
+      <line x1="845" y1="366" x2="1115" y2="366" stroke="#eef2f5"/>
+      <text x="980" y="388" text-anchor="middle" font-size="10" fill="#a2691f" font-weight="600">断链本地缓存 ≥ 4h，恢复后自动补传</text>
+      <text x="980" y="408" text-anchor="middle" font-size="10" fill="#8a949e">本地只放边缘组件，核心系统集中在沈阳</text>
+      <text x="980" y="430" text-anchor="middle" font-size="9.5" fill="#b0763c">办公 / 生产 / 监控 三网隔离</text>
+    </g>
+
+  </svg>
+
+  <div class="legend">
+    <span class="lg">
+      <svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#123f66" stroke-width="2.4"/></svg>
+      <b>主链路</b>　运营商专线
+    </span>
+    <span class="lg">
+      <svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#b0763c" stroke-width="2" stroke-dasharray="6,4"/></svg>
+      <b>备链路</b>　SD-WAN / 5G，自动切换
+    </span>
+    <span class="lg">
+      <svg width="34" height="14"><line x1="0" y1="3" x2="34" y2="3" stroke="#123f66" stroke-width="2"/><line x1="0" y1="9" x2="34" y2="9" stroke="#b0763c" stroke-width="2" stroke-dasharray="6,4"/></svg>
+      <b>主备并行</b>　每个厂区双链路同建
+    </span>
+    <span class="lg">
+      <svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#123f66"/></svg>
+      <b>冗余节点</b>　双机 / 双归属
+    </span>
+    <span class="lg">
+      <svg width="22" height="16"><rect x="1" y="1" width="20" height="14" rx="2" fill="#fff" stroke="#123f66" stroke-width="2"/><rect x="4" y="4" width="14" height="8" fill="none" stroke="#123f66" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/></svg>
+      <b>双边框</b>　机房级冗余（双路市电 + UPS N+1）
+    </span>
+  </div>
+
+  <div class="note">
+    <b>跨厂区约束：</b>专线时延 ≤ 50 ms 且丢包可测；生产网、办公网、涉密网三网隔离；涉密区不与互联网互通；主备链路来自两家运营商且物理路由不同；割接与演练必须配回退方案。
+  </div>
+
+</body>
+</html>

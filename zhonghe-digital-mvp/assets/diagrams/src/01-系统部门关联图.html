@@ -1,0 +1,236 @@
+<!-- 系统关联图 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1240px; background: #fff; padding: 46px 44px 40px;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    color: #0e1a24; -webkit-font-smoothing: antialiased;
+  }
+  .kicker { font-size: 11px; letter-spacing: 0.16em; color: #b0763c; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 25px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .lede { font-size: 12.5px; color: #5c6a78; line-height: 1.75; max-width: 1120px; margin-bottom: 24px; }
+
+  .layer-label {
+    font-size: 10.5px; letter-spacing: 0.12em; color: #8a949e;
+    font-weight: 700; margin: 0 0 7px;
+  }
+
+  .band {
+    display: flex; align-items: center; gap: 18px;
+    border-radius: 6px; padding: 13px 18px;
+  }
+  .band.md  { background: #f3f8fc; border: 1px solid #cfdde9; border-left: 4px solid #123f66; }
+  .band.bus { background: #fdf7f0; border: 1px solid #e6d3bb; border-left: 4px solid #b0763c; padding: 10px 18px; margin-top: 10px; }
+  .band-t { flex: 0 0 176px; }
+  .band-t .n { font-size: 14.5px; font-weight: 700; color: #123f66; }
+  .band.bus .band-t .n { color: #a2691f; }
+  .band-t .s { font-size: 10.5px; color: #7b8794; margin-top: 2px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .chip {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px;
+    border: 1px solid #dde3e9; background: #fff; color: #33424f;
+  }
+  .band.md .chip { border-color: #cbdae6; }
+  .band.bus .chip { border-color: #e6d3bb; }
+
+  .stems { display: grid; grid-template-columns: 1.22fr repeat(4, 1fr); gap: 13px; margin-top: 0; }
+  .stem { position: relative; height: 28px; }
+  .stem::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 5px;
+    width: 1px; background: #c9d5df;
+  }
+  .stem::after {
+    content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid #b0763c;
+  }
+
+  .systems { display: grid; grid-template-columns: 1.22fr repeat(4, 1fr); gap: 13px; }
+  .sys {
+    border: 1px solid #dde3e9; border-radius: 6px; background: #fff;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .sys-h { padding: 11px 13px 9px; background: #fafcfd; border-bottom: 1px solid #eef2f5; }
+  .sys-h .c { font-family: Menlo, monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #b0763c; font-weight: 700; }
+  .sys-h .nm { font-size: 13.5px; font-weight: 700; color: #123f66; margin-top: 3px; line-height: 1.35; }
+  .sys-h .sub { font-size: 10px; color: #8a949e; margin-top: 2px; }
+  .mods { padding: 10px 13px 11px; flex: 1; }
+  .mods div {
+    position: relative; padding-left: 10px; font-size: 11px; line-height: 1.72; color: #3a4854;
+  }
+  .mods div::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 3px; height: 3px; border-radius: 50%; background: #b0763c;
+  }
+  .depts { padding: 8px 13px 10px; border-top: 1px dashed #e8edf1; display: flex; flex-wrap: wrap; gap: 4px; }
+  .dept { font-size: 9.5px; padding: 2px 6px; border-radius: 3px; background: #f2f6f9; color: #123f66; border: 1px solid #dbe4eb; }
+
+  .chain-wrap { margin-top: 26px; }
+  .chain { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .chain .node {
+    font-size: 10.5px; padding: 5px 9px; border: 1px solid #dde3e9;
+    border-radius: 4px; background: #fff; color: #25333f; white-space: nowrap;
+  }
+  .chain .node.k { border-color: #b0763c; color: #a2691f; font-weight: 600; background: #fdf9f4; }
+  .chain .node.end { border-color: #2c6e52; color: #2c6e52; font-weight: 600; background: #f4f9f6; }
+  .chain .arw { font-size: 10px; color: #b0763c; }
+
+  .note {
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid #eef2f5;
+    font-size: 10.5px; color: #8a949e; line-height: 1.8;
+  }
+  .note b { color: #5c6a78; }
+</style>
+</head>
+<body>
+
+  <div class="kicker">中核特材 · 信息部工作框架　/　P2 总体蓝图</div>
+  <h1>系统 · 部门 · 核心模块关联</h1>
+  <p class="lede">主数据与集成总线是所有业务系统的公共底座：先统一编码与口径，再让业务系统各管一段、通过接口交换。每个系统标注核心模块与主责部门，避免功能重复建设和责任悬空。</p>
+
+  <div class="layer-label">公共底座 · 01</div>
+  <div class="band md">
+    <div class="band-t">
+      <div class="n">主数据平台</div>
+      <div class="s">八类主数据 · 唯一责任部门</div>
+    </div>
+    <div class="chips">
+      <span class="chip">物料</span>
+      <span class="chip">BOM</span>
+      <span class="chip">供应商</span>
+      <span class="chip">组织</span>
+      <span class="chip">设备</span>
+      <span class="chip">人员</span>
+      <span class="chip">财务科目</span>
+      <span class="chip">项目</span>
+      <span class="chip">编码规则 + 变更留痕</span>
+    </div>
+  </div>
+
+  <div class="layer-label" style="margin-top:12px;">公共底座 · 02</div>
+  <div class="band bus">
+    <div class="band-t">
+      <div class="n">集成总线 / 接口层</div>
+      <div class="s">系统之间只走总线，不点对点私接</div>
+    </div>
+    <div class="chips">
+      <span class="chip">API 网关</span>
+      <span class="chip">消息队列</span>
+      <span class="chip">接口契约 + 重试幂等</span>
+      <span class="chip">主数据分发</span>
+      <span class="chip">对账与日志审计</span>
+    </div>
+  </div>
+
+  <div class="stems">
+    <div class="stem"></div><div class="stem"></div><div class="stem"></div>
+    <div class="stem"></div><div class="stem"></div>
+  </div>
+
+  <div class="systems">
+    <div class="sys">
+      <div class="sys-h">
+        <div class="c">ERP</div>
+        <div class="nm">金蝶星辰</div>
+        <div class="sub">经营结果与财务口径</div>
+      </div>
+      <div class="mods">
+        <div>总账 · 应收应付 · 成本核算</div>
+        <div>采购订单 · 入库对账 · 发票</div>
+        <div>销售订单 · 发货 · 开票</div>
+        <div>库存账 · 存货核算</div>
+        <div>人力薪酬 · 费用报销</div>
+      </div>
+      <div class="depts"><span class="dept">财务部</span><span class="dept">采购部</span><span class="dept">市场/销售</span><span class="dept">人力部</span></div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-h">
+        <div class="c">MES / MOM</div>
+        <div class="nm">制造执行</div>
+        <div class="sub">车间现场与设备数据</div>
+      </div>
+      <div class="mods">
+        <div>工单派发 · 派工 · 报工</div>
+        <div>工艺路线 · 工序流转</div>
+        <div>在制 WIP · 节拍 · 缓存</div>
+        <div>设备数采 · PLC/SCADA 接口</div>
+        <div>异常与停机记录</div>
+      </div>
+      <div class="depts"><span class="dept">生产部</span><span class="dept">车间班组</span><span class="dept">设备部</span></div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-h">
+        <div class="c">QMS</div>
+        <div class="nm">质量管理</div>
+        <div class="sub">检验、追溯与质保书</div>
+      </div>
+      <div class="mods">
+        <div>首件 · 过程 · 成品检验</div>
+        <div>不合格品处置 · 让步接收</div>
+        <div>炉批号追溯（正/反向）</div>
+        <div>材质证明 · 质保书出具</div>
+        <div>检验标准与抽样规则</div>
+      </div>
+      <div class="depts"><span class="dept">质量部</span><span class="dept">技术/工艺</span><span class="dept">军品检验</span></div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-h">
+        <div class="c">YMS</div>
+        <div class="nm">良率管理</div>
+        <div class="sub">成材率与质量成本</div>
+      </div>
+      <div class="mods">
+        <div>成材率 / 良率统计</div>
+        <div>缺陷分类 · 归因分析</div>
+        <div>工艺参数相关性分析</div>
+        <div>返工返修与质量成本</div>
+        <div>改善措施跟踪闭环</div>
+      </div>
+      <div class="depts"><span class="dept">质量部</span><span class="dept">技术/工艺</span><span class="dept">生产部</span></div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-h">
+        <div class="c">WMS</div>
+        <div class="nm">仓储管理</div>
+        <div class="sub">收发存与批次绑定</div>
+      </div>
+      <div class="mods">
+        <div>收料 · 发料 · 退料 · 移库</div>
+        <div>批次 / 炉批绑定与拆并</div>
+        <div>盘点 · 库位 · 呆滞预警</div>
+        <div>条码 / RFID 扫码作业</div>
+        <div>线边库与配送叫料</div>
+      </div>
+      <div class="depts"><span class="dept">仓储/物流</span><span class="dept">采购部</span><span class="dept">生产部</span></div>
+    </div>
+  </div>
+
+  <div class="chain-wrap">
+    <div class="layer-label">贯穿全部系统的追溯主线</div>
+    <div class="chain">
+      <span class="node k">炉批号</span><span class="arw">→</span>
+      <span class="node">物料批次</span><span class="arw">→</span>
+      <span class="node">工单</span><span class="arw">→</span>
+      <span class="node">工序</span><span class="arw">→</span>
+      <span class="node">设备</span><span class="arw">→</span>
+      <span class="node">人员</span><span class="arw">→</span>
+      <span class="node">检验结果</span><span class="arw">→</span>
+      <span class="node">不合格处置</span><span class="arw">→</span>
+      <span class="node end">质保书</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>主数据唯一责任部门（示例）：</b>物料—技术/工艺；BOM—工艺；供应商—采购；设备—设备部；组织与人员—人力部；财务科目—财务部。<b>原则：</b>一个数据只有一个创建入口，其他系统只引用不修改。
+  </div>
+
+</body>
+</html>
