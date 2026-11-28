@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent · 私有化部署</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">AI Agent</div>
+        <button id="newSessionBtn" class="btn btn-primary" title="新建会话">＋ 新会话</button>
+      </div>
+      <div class="model-select">
+        <label for="modelSelect">模型</label>
+        <select id="modelSelect"></select>
+      </div>
+      <div class="kb-panel">
+        <div class="kb-head">
+          <span>知识库</span>
+          <span class="kb-count" id="kbCount">—</span>
+        </div>
+        <input type="file" id="kbFile" accept=".txt,.md,.markdown,.pdf" multiple hidden />
+        <button id="kbUploadBtn" class="btn kb-btn">＋ 上传文档（txt / md / pdf）</button>
+        <div class="kb-status" id="kbStatus"></div>
+        <div class="kb-docs" id="kbDocs"></div>
+        <div class="kb-actions">
+          <span class="kb-hint">点击文档查看切片</span>
+          <button id="kbClearBtn" class="kb-clear" hidden>清空</button>
+        </div>
+      </div>
+      <div class="kb-panel">
+        <div class="kb-head">
+          <span>技能</span>
+          <span class="kb-count" id="skillCount">—</span>
+        </div>
+        <button id="skillNewBtn" class="btn kb-btn">＋ 新建技能</button>
+        <div class="kb-status" id="skillStatus"></div>
+        <div class="kb-docs" id="skillList"></div>
+        <div class="kb-actions">
+          <span class="kb-hint">点击技能编辑 SKILL.md</span>
+        </div>
+      </div>
+      <div class="session-list" id="sessionList"></div>
+    </aside>
+
+    <main class="chat">
+      <div class="chat-scroll" id="chatScroll">
+        <div class="empty-state" id="emptyState">
+          <h1>本地大模型助手</h1>
+          <p>选择模型，开始与 Ollama 上的本地模型对话</p>
+        </div>
+        <div id="messages" class="messages"></div>
+      </div>
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+        <button id="sendBtn" class="btn btn-send">发送</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="kbModal" hidden>
+    <div class="modal kb-modal">
+      <div class="modal-head">
+        <h2 id="kbModalTitle">切片浏览</h2>
+        <button class="btn" id="kbModalClose">关闭</button>
+      </div>
+      <div class="modal-body" id="kbModalBody"></div>
+      <div class="modal-foot">
+        <span class="kb-hint" id="kbModalInfo"></span>
+        <button class="btn" id="kbMoreBtn">加载更多</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="skillModal" hidden>
+    <div class="modal skill-modal">
+      <div class="modal-head">
+        <h2 id="skillModalTitle">编辑技能</h2>
+        <button class="btn" id="skillModalClose">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="skillName">名称（小写字母/数字/连字符）</label>
+          <input id="skillName" placeholder="如 knowledge-digest" />
+        </div>
+        <div class="form-row">
+          <label for="skillDesc">描述（写进系统提示，决定模型何时加载）</label>
+          <input id="skillDesc" placeholder="一句话说明这个技能在什么场景用" />
+        </div>
+        <div class="form-row">
+          <label for="skillTools">依赖工具（可留空）</label>
+          <input id="skillTools" placeholder="如 search_knowledge" />
+        </div>
+        <div class="form-row">
+          <label for="skillBody">正文（Markdown，front matter 由程序生成）</label>
+          <textarea id="skillBody" rows="16" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="kb-hint" id="skillModalInfo"></span>
+        <div class="foot-actions">
+          <button class="btn" id="skillDeleteBtn">删除</button>
+          <button class="btn btn-primary" id="skillSaveBtn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
