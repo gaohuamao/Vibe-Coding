@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>闪闪成长计划</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='40' r='15' fill='%23FFB786'/%3E%3Ccircle cx='14' cy='19' r='7' fill='%23FF8FA3'/%3E%3Ccircle cx='50' cy='19' r='7' fill='%23FF8FA3'/%3E%3Ccircle cx='28' cy='9' r='6.5' fill='%23FF8FA3'/%3E%3Ccircle cx='37' cy='9' r='6.5' fill='%23FF8FA3'/%3E%3C/svg%3E">
+<style>
+/* ===================== 设计令牌 ===================== */
+:root{
+  --paper:#FFF9F0;
+  --ink:#3E3349;
+  --ink-2:#7C6F8A;
+  --ink-3:#A99DB4;
+  --card:#FFFFFF;
+  --pink:#FF8FA3;
+  --pink-d:#F06F89;
+  --peach:#FFB786;
+  --mint:#5FCFAF;
+  --sky:#6FA8F5;
+  --gold:#FFC246;
+  --line:#F0E5D8;
+  --line-2:#E7DACB;
+  --ok:#4FC08D;
+  --r-xl:30px;
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:12px;
+  --sh-soft:0 8px 24px rgba(120,92,140,.10);
+  --sh-card:0 3px 0 rgba(198,172,150,.22), 0 6px 18px rgba(120,92,140,.07);
+  --font:"Yuanti SC","YuanTi SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+
+/* ===================== 基础 ===================== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--font);
+  color:var(--ink);
+  font-size:16px;line-height:1.55;
+  background:
+    radial-gradient(900px 540px at 92% -6%,#FFE6EF 0%,rgba(255,230,239,0) 62%),
+    radial-gradient(820px 520px at 2% -6%,#E4F3FF 0%,rgba(228,243,255,0) 60%),
+    var(--paper);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;font-size:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+
+/* ===================== 外壳 ===================== */
+.shell{max-width:560px;margin:0 auto;padding:0 14px 108px;position:relative}
+@media(min-width:860px){.shell{max-width:600px}}
+
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 2px 12px;
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 72%,rgba(255,249,240,0) 100%);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;flex:none;color:var(--peach)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:17px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.brand-txt span{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.gear-btn{
+  width:42px;height:42px;flex:none;border-radius:14px;
+  display:grid;place-items:center;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);
+  transition:transform .15s,color .15s;
+}
+.gear-btn:active{transform:scale(.94)}
+.gear-btn.holding{color:var(--pink-d);border-color:var(--pink);background:#FFF0F3}
+
+/* ===================== 页签视图 ===================== */
+.view{padding-top:2px}
+.view[hidden]{display:none}
+
+/* ===================== 宠物舞台 ===================== */
+.stage{
+  position:relative;width:100%;max-width:392px;margin:0 auto;
+  aspect-ratio:1/1;border-radius:50%;overflow:hidden;isolation:isolate;
+  background:radial-gradient(115% 92% at 50% 10%,#F4FBFF 0%,#DDEEFC 46%,#C6E2F7 76%,#B8D8F1 100%);
+  box-shadow:inset 0 -18px 34px rgba(86,132,182,.16), 0 12px 30px rgba(120,150,200,.14);
+}
+.stage-sun{
+  position:absolute;top:-6%;right:-4%;width:58%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,246,214,.95) 0%,rgba(255,240,200,.45) 42%,rgba(255,240,200,0) 68%);
+  pointer-events:none;
+}
+.stage-cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85;pointer-events:none}
+.cloud-a{width:26%;height:9%;top:16%;left:8%}
+.cloud-b{width:18%;height:7%;top:26%;left:30%;opacity:.6}
+.cloud-c{width:22%;height:8%;top:11%;right:16%;opacity:.7}
+.stage-ground{
+  position:absolute;left:-16%;right:-16%;bottom:-30%;height:58%;border-radius:50%;
+  background:radial-gradient(70% 100% at 50% 0%,#A9E6C8 0%,#8CD8B6 45%,#77CBAA 100%);
+  box-shadow:inset 0 10px 26px rgba(255,255,255,.36);
+}
+.stage-ground::after{
+  content:"";position:absolute;left:14%;right:14%;top:16%;height:44%;border-radius:50%;
+  background:radial-gradient(60% 80% at 50% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);
+}
+
+.pet-wrap{
+  position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
+  width:86%;pointer-events:none;z-index:2;
+}
+.pet{width:100%;height:auto;display:block;transform-origin:50% 92%;animation:breathe 3.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.014)}}
+
+/* 尾巴摆动 */
+.p-tail{transform-origin:288px 300px;animation:tail 4.4s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+
+/* 装饰层：默认隐藏，由等级点亮 */
+.pet .deco{opacity:0;transform:scale(.55);transform-box:fill-box;transform-origin:50% 50%;
+  transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.5,.5,1)}
+.pet .deco.on{opacity:1;transform:scale(1)}
+.pet .halo{opacity:0;transition:opacity .6s ease}
+.pet .halo.on{opacity:1}
+
+.lv-badge{
+  position:absolute;top:8%;right:7%;z-index:3;
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px 5px 8px;border-radius:999px;background:#fff;
+  box-shadow:0 3px 0 rgba(198,172,150,.3),0 4px 12px rgba(120,92,140,.12);
+  font-size:13px;font-weight:700;color:var(--ink);
+}
+.lv-badge .ic{width:15px;height:15px;color:var(--gold)}
+.lv-badge em{font-style:normal;color:var(--pink-d);font-size:15px}
+
+/* 升级庆祝 */
+.stage.celebrate .pet{animation:pop .9s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-3deg)}65%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
+.spark{
+  position:absolute;left:50%;top:46%;width:12px;height:12px;z-index:4;opacity:0;
+  pointer-events:none;color:var(--gold);
+}
+.spark svg{width:100%;height:100%;display:block;fill:currentColor}
+.spark.fly{animation:fly .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(var(--rot))}
+}
+
+/* ===================== 数值条 ===================== */
+.strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin:16px 0 14px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--sh-card);overflow:hidden;
+}
+.strip div{padding:12px 8px;text-align:center;position:relative}
+.strip div+div::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.strip .k{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+.strip .v{font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.strip .v.gold{color:var(--gold)}
+.strip .v.pink{color:var(--pink-d)}
+.strip .v.mint{color:#3FB894}
+
+/* ===================== 卡片通用 ===================== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh-card);padding:16px;
+}
+.card-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-hd h2{font-size:15px;font-weight:700;letter-spacing:.02em}
+.card-hd span{font-size:12px;color:var(--ink-3)}
+
+/* ===================== 成长值 ===================== */
+.growth-list{display:flex;flex-direction:column;gap:13px}
+.growth{display:flex;flex-direction:column;gap:6px}
+.g-top{display:flex;align-items:center;gap:8px;font-size:14px}
+.g-dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.g-name{font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-2);font-size:14px}
+.g-num i{font-style:normal;color:var(--ink-3);font-weight:400;font-size:12px}
+.g-over{
+  font-size:11px;font-weight:700;color:#C98A12;background:#FFF2D2;
+  padding:1px 7px;border-radius:999px;border:1px solid #F6DFA8;
+}
+.g-bar{height:13px;border-radius:999px;background:#F4ECE2;overflow:hidden;position:relative}
+.g-bar .fill{
+  height:100%;border-radius:999px;width:0;background:var(--c);
+  transition:width .75s cubic-bezier(.3,1,.4,1);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.07), inset 0 2px 0 rgba(255,255,255,.5);
+}
+.g-bar.full .fill{box-shadow:inset 0 -3px 0 rgba(0,0,0,.07), inset 0 2px 0 rgba(255,255,255,.5),0 0 0 2px rgba(255,255,255,.7)}
+.g-bar.full::after{
+  content:"";position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:shine 2.4s linear infinite;
+}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* 玩法提示 */
+.hint{font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px;line-height:1.55}
+
+/* 主按钮 */
+.btn-main{  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;margin-top:16px;border-radius:var(--r-md);
+  background:linear-gradient(180deg,#FFA0B2,#F87F97);color:#fff;
+  font-size:16px;font-weight:700;letter-spacing:.04em;
+  box-shadow:0 4px 0 #DE647C,0 8px 18px rgba(240,111,137,.26);
+  transition:transform .12s,box-shadow .12s;
+}
+.btn-main:active{transform:translateY(3px);box-shadow:0 1px 0 #DE647C}
+
+/* ===================== 商店 ===================== */
+.shop-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.shop-tab{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 2px;border-radius:var(--r-sm);border:1px solid var(--line);background:#fff;
+  font-size:12px;color:var(--ink-2);transition:.16s;
+}
+.shop-tab .ic{width:19px;height:19px;color:var(--c)}
+.shop-tab.active{background:var(--c);border-color:transparent;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.shop-tab.active .ic{color:#fff}
+
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.shop-grid{grid-template-columns:repeat(3,1fr)}}
+
+.item{
+  display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+  padding:12px 12px 10px;border-radius:var(--r-md);background:#fff;
+  border:1px solid var(--line);box-shadow:var(--sh-card);
+  text-align:left;transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden;
+}
+.item::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c);opacity:.9}
+.item:active{transform:scale(.97)}
+.item-ic{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#F6F1EA;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.item-ic .ic{width:19px;height:19px}
+.item-name{font-size:14px;font-weight:700;line-height:1.3}
+.item-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.item-cost{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--ink)}
+.item-add{font-weight:700;color:var(--c)}
+.item.locked{opacity:.55}
+.item.locked .item-name{text-decoration:line-through}
+.item .unlock{font-size:11px;color:var(--ink-3);font-weight:400}
+
+/* ===================== 排行榜 ===================== */
+.rank-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.rank-hero div{
+  padding:12px 6px;border-radius:var(--r-md);background:#fff;border:1px solid var(--line);
+  text-align:center;box-shadow:var(--sh-card);
+}
+.rank-hero .k{font-size:11px;color:var(--ink-3)}
+.rank-hero .v{font-size:20px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.rank-hero .v small{font-size:12px;font-weight:400;color:var(--ink-3)}
+
+.rank-list{display:flex;flex-direction:column}
+.rank-row{
+  display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;
+  padding:9px 6px;border-bottom:1px solid #F7EFE5;
+}
+.rank-row:last-child{border-bottom:0}
+.rank-row.me{background:linear-gradient(90deg,#FFF2F5,#FFF9FC);border-radius:var(--r-sm);padding:9px 10px;margin:2px 0;border-bottom:0;box-shadow:inset 0 0 0 1px #FFDCE4}
+.rk{font-size:14px;font-weight:700;text-align:center;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rk.m1{color:#E2A72E}.rk.m2{color:#98A6B8}.rk.m3{color:#C08A5C}
+.rk .medal{display:block;width:18px;height:18px;margin:0 auto;color:currentColor}
+.rank-mid{display:flex;align-items:center;gap:9px;min-width:0}
+.rank-pet{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:#F7F1E8;color:var(--peach)}
+.rank-pet .ic{width:18px;height:18px}
+.rank-pet.dragon{background:#EDF7F1;color:#4EAF7B}
+.rank-pet.rabbit{background:#FBF0F3;color:#E48AA0}
+.rank-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-name em{font-style:normal;font-size:10px;font-weight:700;color:var(--pink-d);background:#FFE9EE;border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:1px}
+.rank-right{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-lv{font-weight:700;color:var(--ink-2)}
+.rank-petname{font-size:11px}
+
+/* ===================== 底部页签 ===================== */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;
+  width:calc(100% - 28px);max-width:532px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  padding:6px;border-radius:22px;background:rgba(255,255,255,.94);
+  border:1px solid var(--line);box-shadow:0 10px 26px rgba(90,70,110,.16);
+}
+@media(min-width:860px){.tabbar{max-width:572px}}
+.tab-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 0 7px;border-radius:16px;font-size:11.5px;color:var(--ink-3);
+  transition:background .16s,color .16s;
+}
+.tab-btn .ic{width:21px;height:21px}
+.tab-btn.active{background:#FFF0F3;color:var(--pink-d);font-weight:700}
+
+/* ===================== 家长面板 ===================== */
+.sheet{position:fixed;inset:0;z-index:60;display:none;background:rgba(58,45,70,.42);padding:0}
+.sheet.open{display:flex;align-items:flex-end;justify-content:center}
+.sheet-panel{
+  position:relative;
+  width:100%;max-width:560px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:26px 26px 0 0;padding:10px 14px calc(26px + env(safe-area-inset-bottom));
+  animation:sheetUp .28s cubic-bezier(.3,.9,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:860px){
+  .sheet.open{align-items:center}
+  .sheet-panel{max-width:600px;border-radius:26px;max-height:88vh}
+}
+.sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 12px;background:var(--paper)}
+.sheet-grip{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:var(--line-2)}
+.sheet-title{font-size:17px;font-weight:700}
+.close-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+
+.act-group{margin-bottom:14px}
+.act-label{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.08em;margin:14px 2px 8px}
+.act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.act-btn{
+  display:flex;align-items:center;gap:9px;padding:12px;border-radius:var(--r-md);
+  background:#fff;border:1px solid var(--line);box-shadow:var(--sh-card);
+  text-align:left;transition:transform .1s;
+}
+.act-btn:active{transform:scale(.98)}
+.act-btn.dim{opacity:.45}
+.act-ic{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:#F6F1EA;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}
+.act-ic .ic{width:17px;height:17px}
+.act-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
+.act-txt b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-txt span{font-size:11px;color:var(--ink-3)}
+.act-val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.act-val.plus{color:#3FB894}
+.act-val.minus{color:#E8756A}
+
+.minute-row{
+  display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:var(--r-md);
+  background:#fff;border:1px solid var(--line);box-shadow:var(--sh-card);margin-bottom:8px;
+}
+.minute-row .act-ic{flex:none}
+.minute-row .nm{font-size:13.5px;font-weight:700;flex:1;min-width:0}
+.minute-in{
+  width:62px;flex:none;padding:7px 8px;border-radius:10px;border:1px solid var(--line-2);
+  background:#FFFDF9;font-family:inherit;font-size:16px;font-weight:700;text-align:center;color:var(--ink);
+}
+.minute-in:focus{outline:2px solid var(--peach);outline-offset:1px}
+.unit{font-size:12px;color:var(--ink-3);flex:none}
+.mini-btn{
+  flex:none;padding:8px 13px;border-radius:10px;background:#EEF8F4;color:#2E9E76;
+  font-size:13px;font-weight:700;border:1px solid #D3EEE3;
+}
+.mini-btn:active{transform:scale(.96)}
+.est{font-size:11px;color:var(--ink-3);flex:none;min-width:44px;text-align:right}
+
+/* 流水 */
+.log-list{display:flex;flex-direction:column;gap:6px}
+.log-row{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;
+  padding:9px 11px;border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);
+  font-size:13px;
+}
+.log-row .lt{color:var(--ink-2);font-size:11px;font-variant-numeric:tabular-nums;flex:none;width:42px}
+.log-row .lm{font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-row .lv2{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
+.log-row .lv2.plus{color:#3FB894}.log-row .lv2.minus{color:#E8756A}
+.log-undo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#FFF3F5;color:#E8756A;flex:none}
+.log-undo .ic{width:15px;height:15px}
+.log-empty{font-size:13px;color:var(--ink-3);padding:10px 2px}
+
+/* 设置 */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid #F7EFE5;font-size:14px}
+.set-row:last-child{border-bottom:0}
+.set-row small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:2px}
+.switch{position:relative;width:52px;height:30px;border-radius:99px;background:#EDE3D8;flex:none;transition:background .2s}
+.switch.on{background:var(--mint)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);transition:left .2s}
+.switch.on::after{left:25px}
+.ghost-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;
+  border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:600;color:var(--ink-2);
+}
+.ghost-btn:active{transform:scale(.97)}
+.danger-btn{color:#D8554A;border-color:#F5D5D1;background:#FFF6F5}
+
+/* ===================== 升级弹窗 ===================== */
+.levelup{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:22px;background:rgba(58,45,70,.5)}
+.levelup.open{display:grid}
+.lu-box{
+  width:100%;max-width:340px;padding:26px 22px 22px;border-radius:26px;text-align:center;
+  background:linear-gradient(180deg,#FFFDF6,#FFF3E6);
+  border:2px solid #FFE1B8;box-shadow:0 20px 50px rgba(120,80,40,.24);
+  animation:luIn .5s cubic-bezier(.2,1.5,.5,1);
+}
+@keyframes luIn{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.lu-star{width:54px;height:54px;margin:0 auto 10px;color:var(--gold)}
+.lu-box h3{font-size:22px;font-weight:800;letter-spacing:.04em}
+.lu-box p{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.6}
+.lu-lv{display:inline-flex;align-items:center;gap:6px;margin:14px 0 4px;padding:6px 16px;border-radius:999px;background:#fff;border:1px solid #FFE1B8;font-weight:800;font-size:16px;color:#C98A12}
+.lu-btn{
+  width:100%;min-height:50px;margin-top:18px;border-radius:16px;background:linear-gradient(180deg,#FFC246,#F5A81F);
+  color:#6A4200;font-weight:800;font-size:16px;box-shadow:0 4px 0 #D98F10;
+}
+.lu-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #D98F10}
+
+/* ===================== toast ===================== */
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  max-width:88vw;padding:11px 18px;border-radius:14px;
+  background:rgba(62,51,73,.94);color:#fff;font-size:14px;font-weight:600;text-align:center;
+  transition:opacity .22s,transform .22s;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.good{background:rgba(46,150,110,.95)}
+.toast.warn{background:rgba(226,138,60,.95)}
+
+/* ===================== 动效降级 ===================== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .g-bar.full::after{display:none}
+}
+
+/* ===================== 打印/大屏微调 ===================== */
+@media(min-width:1100px){
+  .stage{max-width:420px}
+  .growth-list{gap:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 14 4.6 6.4l7.4 3.1M26 14l1.4-7.6-7.4 3.1" fill="none" stroke="#F3A868" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="16" cy="18" rx="9.4" ry="8.2" fill="#FFB786"/>
+        <ellipse cx="16" cy="21.4" rx="6" ry="4.4" fill="#FFF3E2"/>
+        <circle cx="12.4" cy="17" r="1.5" fill="#3E3349"/>
+        <circle cx="19.6" cy="17" r="1.5" fill="#3E3349"/>
+        <path d="M14.6 21.2h2.8" stroke="#E88E6A" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-txt">
+        <b>闪闪成长计划</b>
+        <span>高清馨 · 我的小猫闪闪</span>
+      </div>
+    </div>
+    <button class="gear-btn" id="gearBtn" aria-label="家长操作台" title="长按进入家长操作台">
+      <svg class="ic" viewBox="0 0 24 24"><use href="#i-gear" xlink:href="#i-gear"/></svg>
+    </button>
+  </header>
+
+  <!-- ===== 视图：我的闪闪 ===== -->
+  <section class="view" id="view-pet">
+    <div class="stage" id="stage">
+      <div class="stage-sun"></div>
+      <div class="stage-cloud cloud-a"></div>
+      <div class="stage-cloud cloud-b"></div>
+      <div class="stage-cloud cloud-c"></div>
+      <div class="stage-ground"></div>
+
+      <div class="lv-badge">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-star" xlink:href="#i-star"/></svg>
+        <span>Lv.<em id="lvText">1</em></span>
+      </div>
+
+      <div class="pet-wrap">
+        <!-- ===== 小猫闪闪（矢量分层，按等级变形 ===== -->
+        <svg class="pet" id="petSvg" viewBox="0 0 400 420" data-level="1" aria-label="小猫闪闪">
+          <defs>
+            <radialGradient id="furG" cx="42%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#FFF6E4"/>
+              <stop offset="62%" stop-color="#FFE0B4"/>
+              <stop offset="100%" stop-color="#F5C588"/>
+            </radialGradient>
+            <radialGradient id="earG" cx="50%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#FFEACA"/>
+              <stop offset="100%" stop-color="#F8CD95"/>
+            </radialGradient>
+            <radialGradient id="cheekG" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#FFB9C4" stop-opacity=".85"/>
+              <stop offset="100%" stop-color="#FFB9C4" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="capeG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8FD3FF"/>
+              <stop offset="100%" stop-color="#5FA8F0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 星光光环（Lv5+） -->
+          <g class="halo p-halo" aria-hidden="true">
+            <circle cx="200" cy="210" r="150" fill="none" stroke="#FFE28A" stroke-width="3" stroke-dasharray="10 16" opacity=".9"/>
+            <circle cx="200" cy="210" r="168" fill="none" stroke="#FFD35C" stroke-width="2" stroke-dasharray="5 22" opacity=".55"/>
+          </g>
+
+          <!-- 披风（Lv4+，在身体后面） -->
+          <g class="deco d-cape" aria-hidden="true">
+            <path d="M120,286 C118,340 132,392 200,398 C268,392 282,340 280,286 L258,270 L200,284 L142,270 Z" fill="url(#capeG)" opacity=".92"/>
+            <path d="M200,284 L200,398" stroke="#FFFFFF" stroke-width="1.5" opacity=".35"/>
+          </g>
+
+          <!-- 尾巴 -->
+          <path class="p-tail" d="M286,306 C330,312 352,282 344,244 C340,224 326,214 316,220"
+                fill="url(#furG)" stroke="#EAAA66" stroke-width="2"/>
+          <path class="p-tail-tip" d="M344,244 C340,224 326,214 316,220" fill="none" stroke="#FFF0D8" stroke-width="7" opacity=".85"/>
+
+          <!-- 身体 -->
+          <ellipse cx="200" cy="302" rx="94" ry="79" fill="url(#furG)" stroke="#F0C58E" stroke-width="2"/>
+          <!-- 肚子亮面 -->
+          <ellipse cx="200" cy="318" rx="54" ry="52" fill="#FFF6E6" opacity=".9"/>
+
+          <!-- 后爪 -->
+          <ellipse cx="166" cy="366" rx="30" ry="17" fill="url(#earG)" stroke="#EFC089" stroke-width="2"/>
+          <ellipse cx="234" cy="366" rx="30" ry="17" fill="url(#earG)" stroke="#EFC089" stroke-width="2"/>
+          <g fill="#F7C98D" opacity=".9">
+            <ellipse cx="158" cy="366" rx="5" ry="7"/><ellipse cx="166" cy="370" rx="5" ry="7"/><ellipse cx="174" cy="366" rx="5" ry="7"/>
+            <ellipse cx="226" cy="366" rx="5" ry="7"/><ellipse cx="234" cy="370" rx="5" ry="7"/><ellipse cx="242" cy="366" rx="5" ry="7"/>
+          </g>
+
+          <!-- 头部 -->
+          <g class="p-head">
+            <!-- 耳朵 -->
+            <path d="M142,116 L120,54 L182,80 Z" fill="url(#earG)" stroke="#EFC089" stroke-width="2"/>
+            <path d="M258,116 L280,54 L218,80 Z" fill="url(#earG)" stroke="#EFC089" stroke-width="2"/>
+            <path d="M146,108 L134,72 L172,88 Z" fill="#FFB9C4" opacity=".78"/>
+            <path d="M254,108 L266,72 L228,88 Z" fill="#FFB9C4" opacity=".78"/>
+
+            <!-- 脸 -->
+            <ellipse cx="200" cy="162" rx="78" ry="72" fill="url(#furG)" stroke="#F0C58E" stroke-width="2"/>
+            <!-- 脸部亮区 -->
+            <ellipse cx="200" cy="178" rx="58" ry="48" fill="#FFF7E9" opacity=".85"/>
+
+            <!-- 眼睛 -->
+            <g class="p-eyes">
+              <ellipse class="p-eye" cx="170" cy="158" rx="15" ry="17" fill="#4A3F55"/>
+              <ellipse class="p-eye" cx="230" cy="158" rx="15" ry="17" fill="#4A3F55"/>
+              <circle cx="175" cy="151" r="5" fill="#fff"/>
+              <circle cx="235" cy="151" r="5" fill="#fff"/>
+              <circle cx="166" cy="165" r="2.6" fill="#fff" opacity=".75"/>
+              <circle cx="226" cy="165" r="2.6" fill="#fff" opacity=".75"/>
+            </g>
+
+            <!-- 腮红 -->
+            <ellipse cx="143" cy="186" rx="17" ry="11" fill="url(#cheekG)"/>
+            <ellipse cx="257" cy="186" rx="17" ry="11" fill="url(#cheekG)"/>
+
+            <!-- 鼻子与嘴 -->
+            <path d="M194,180 L206,180 L200,189 Z" fill="#F4948E" stroke="#E4827C" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M200,189 C200,196 190,198 186,192 M200,189 C200,196 210,198 214,192"
+                  fill="none" stroke="#D89B75" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- 胡须 -->
+            <g stroke="#E9C79E" stroke-width="1.8" stroke-linecap="round" opacity=".95">
+              <path d="M130,176 L98,168 M130,186 L96,186 M132,196 L102,204"/>
+              <path d="M270,176 L302,168 M270,186 L304,186 M268,196 L298,204"/>
+            </g>
+
+            <!-- 蝴蝶结（Lv2+） -->
+            <g class="deco d-bow" aria-hidden="true">
+              <path d="M262,86 C274,74 292,78 290,92 C288,104 272,106 264,100 Z" fill="#FF8FA3" stroke="#E96F87" stroke-width="1.8"/>
+              <path d="M262,86 C250,74 232,78 234,92 C236,104 252,106 260,100 Z" fill="#FF8FA3" stroke="#E96F87" stroke-width="1.8"/>
+              <circle cx="262" cy="93" r="7" fill="#FFB3C2" stroke="#E96F87" stroke-width="1.6"/>
+            </g>
+
+            <!-- 围巾（Lv3+） -->
+            <g class="deco d-scarf" aria-hidden="true">
+              <path d="M140,222 C170,240 230,240 260,222 L266,236 C232,256 168,256 134,236 Z" fill="#7FD8BE" stroke="#55BFA0" stroke-width="1.8"/>
+              <path d="M228,246 L244,290 L226,284 L212,292 Z" fill="#7FD8BE" stroke="#55BFA0" stroke-width="1.8"/>
+            </g>
+          </g>
+
+          <!-- 皇冠（Lv4+） -->
+          <g class="deco d-crown" aria-hidden="true">
+            <path d="M168,50 L168,26 L186,40 L200,16 L214,40 L232,26 L232,50 Z" fill="#FFC246" stroke="#D99A18" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="200" cy="42" r="4.4" fill="#FFF3C4"/>
+            <circle cx="180" cy="42" r="3.2" fill="#FFF3C4"/>
+            <circle cx="220" cy="42" r="3.2" fill="#FFF3C4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><div class="k">可用积分</div><div class="v gold" id="ptsAvail">0</div></div>
+      <div><div class="k">今日获得</div><div class="v mint" id="ptsToday">0</div></div>
+      <div><div class="k">累计积分</div><div class="v pink" id="ptsTotal">0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <h2>四项成长值</h2>
+        <span>每项满 20 分即可升级</span>
+      </div>
+      <div class="growth-list" id="growthList"></div>
+      <button class="btn-main" id="goShop">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-shop" xlink:href="#i-shop"/></svg>
+        去积分商店给闪闪买东西
+      </button>
+      <p class="hint">积分由爸爸妈妈在家长操作台记录你的好习惯<br>长按右上角小齿轮 1 秒就能进入</p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：积分商店 ===== -->
+  <section class="view" id="view-shop" hidden>
+    <div class="shop-tabs" id="shopTabs"></div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </section>
+
+  <!-- ===== 视图：班级排行榜 ===== -->
+  <section class="view" id="view-rank" hidden>
+    <div class="rank-hero">
+      <div><div class="k">我的名次</div><div class="v" id="rkMe"><small>第 </small>—</div></div>
+      <div><div class="k">我的宠物</div><div class="v" id="rkPet">Lv.1</div></div>
+      <div><div class="k">领先我的分数</div><div class="v" id="rkGap">—</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd">
+        <h2>班级宠物榜</h2>
+        <span>按累计积分排，同分看等级</span>
+      </div>
+      <ol class="rank-list" id="rankList"></ol>
+    </div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="主导航">
+  <button class="tab-btn active" data-view="pet">
+    <svg class="ic" viewBox="0 0 24 24"><use href="#i-home" xlink:href="#i-home"/></svg>
+    <span>我的闪闪</span>
+  </button>
+  <button class="tab-btn" data-view="shop">
+    <svg class="ic" viewBox="0 0 24 24"><use href="#i-shop" xlink:href="#i-shop"/></svg>
+    <span>积分商店</span>
+  </button>
+  <button class="tab-btn" data-view="rank">
+    <svg class="ic" viewBox="0 0 24 24"><use href="#i-trophy" xlink:href="#i-trophy"/></svg>
+    <span>班级榜</span>
+  </button>
+</nav>
+
+<!-- ===== 家长操作台 ===== -->
+<div class="sheet" id="parentSheet">
+  <div class="sheet-panel">
+    <div class="sheet-grip"></div>
+    <div class="sheet-bar">
+      <div class="sheet-title">家长操作台</div>
+      <button class="close-btn" id="closeSheet" aria-label="关闭">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-close" xlink:href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="act-label">做得棒，加积分</div>
+    <div class="act-grid" id="actGrid"></div>
+
+    <div class="act-label">运动 / 学习 / 劳动（按分钟换算）</div>
+    <div id="minuteRows"></div>
+
+    <div class="act-label">需要提醒的时候</div>
+    <div class="act-grid" id="penaltyGrid"></div>
+
+    <div class="act-label">今天的流水</div>
+    <div class="log-list" id="logList"></div>
+
+    <div class="act-label">设置</div>
+    <div class="card" style="padding:4px 14px">
+      <div class="set-row">
+        <div>每日积分上限<small>防止重复刷分，超出的这次不加</small></div>
+        <div class="switch on" id="limitSwitch"></div>
+      </div>
+      <div class="set-row">
+        <div>数据备份<small>导出一份存档，换设备时导入</small></div>
+        <div style="display:flex;gap:8px">
+          <button class="ghost-btn" id="exportBtn">导出</button>
+          <button class="ghost-btn" id="importBtn">导入</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div>重新开始<small>清空所有记录，等级回到 1 级</small></div>
+        <button class="ghost-btn danger-btn" id="resetBtn">清空</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 升级弹窗 ===== -->
+<div class="levelup" id="levelup">
+  <div class="lu-box">
+    <svg class="lu-star" viewBox="0 0 24 24"><use href="#i-star" xlink:href="#i-star"/></svg>
+    <h3>闪闪长大啦！</h3>
+    <p>四项成长值都攒满了<br>多出来的分数已经留给下一级</p>
+    <div class="lu-lv">
+      <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;color:#C98A12"><use href="#i-star" xlink:href="#i-star"/></svg>
+      等级 <span id="luLv">2</span>
+    </div>
+    <button class="lu-btn" id="luBtn">继续加油</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===================== 图标精灵 ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.2M12 18.6v2.2M20.8 12h-2.2M5.4 12h-2.2M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6M18.2 18.2l-1.6-1.6M7.4 7.4l-1.6-1.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 16.2 7 19l1.1-5.6-4.1-3.9 5.6-.7z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 3.8l8 6.6"/><path d="M6.2 9.4v10.4h11.6V9.4"/><path d="M10 19.8v-5h4v5"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4.6 8.4h14.8l-1.2 11.4H5.8z"/><path d="M8.8 8.4V6.6a3.2 3.2 0 0 1 6.4 0v1.8"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4h8.8v4.6a4.4 4.4 0 0 1-8.8 0z"/><path d="M7.6 5.4H4.6v1.6a3 3 0 0 0 3 3"/><path d="M16.4 5.4h3v1.6a3 3 0 0 1-3 3"/><path d="M12 13v3.6M8.6 20h6.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.4 10 17 18.6 7.2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2 4.4 12.6a4.8 4.8 0 0 1 6.8-6.8L12 6.6l.8.8a4.8 4.8 0 0 1 6.8 6.8z"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v3.6M12 16.8v3.6M3.6 12h3.6M16.8 12h3.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.6 5.4h6.2a2 2 0 0 1 2 2v11.2a2 2 0 0 0-2-2H4.6z"/><path d="M19.4 5.4h-6.2a2 2 0 0 0-2 2v11.2a2 2 0 0 1 2-2h6.2z"/></symbol>
+  <symbol id="i-toilet" viewBox="0 0 24 24"><path d="M7.4 4.4h9.2v6.2H7.4z"/><path d="M7.4 10.6h9.2v3.4a4.6 4.6 0 0 1-9.2 0z"/><path d="M12 14v4.6M8.6 20.4h6.8"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M16.8 4.2 9.6 11.4"/><path d="M10.2 10.8 4.6 19.4l6-2.6 3.2-4.6z"/></symbol>
+  <symbol id="i-pose" viewBox="0 0 24 24"><circle cx="12" cy="5.4" r="2.2"/><path d="M12 7.6v6.4M12 9.8 8.6 12.6M12 9.8 15.4 12.6M12 14 9 19.6M12 14 15 19.6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12s3.6-6 9.4-6 9.4 6 9.4 6-3.6 6-9.4 6-9.4-6-9.4-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 12s3.2-5.2 8-5.2 8 5.2 8 5.2-3.2 5.2-8 5.2-8-5.2-8-5.2z" opacity=".55"/><path d="M5.4 18.8 18.6 5.2"/></symbol>
+  <symbol id="i-frown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.6 9.2l1.6 1M15.4 9.2l-1.6 1"/><path d="M8.8 16.4a4.4 4.4 0 0 1 6.4 0"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.6 10.2l1.4.9M15.4 10.2l-1.4.9"/><path d="M8.6 14.4a4.2 4.2 0 0 0 6.8 0"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.6 12.2h16.8c0 4.4-3.8 7.4-8.4 7.4S3.6 16.6 3.6 12.2z"/><path d="M7 9.2a5 5 0 0 1 10 0"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.8s5.6 6 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.6 5.6-9.6 5.6-9.6z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16.4" rx="4.6" ry="3.8"/><ellipse cx="6.6" cy="11.4" rx="2.2" ry="2.6"/><ellipse cx="10" cy="8.6" rx="2.2" ry="2.6"/><ellipse cx="14" cy="8.6" rx="2.2" ry="2.6"/><ellipse cx="17.4" cy="11.4" rx="2.2" ry="2.6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 8v8M9.6 10.4h4.4a1.6 1.6 0 0 1 0 3.2h-4.4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4.4 10.4h8.6a5 5 0 0 1 0 10H8"/><path d="M8 6.4 4.4 10.4 8 14.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15.6" cy="4.8" r="2"/><path d="M15 8.2 9.8 10.6l-1.4 4.2M13.6 10.4 17 13M11.2 14.8 8.2 20.2M11.6 14.4 16.4 19"/></symbol>
+  <symbol id="i-medal1" viewBox="0 0 24 24"><circle cx="12" cy="9.4" r="5"/><path d="M8.4 13.6 6.6 20.6l5.4-2.4 5.4 2.4-1.8-7"/></symbol>
+  <symbol id="i-rabbit" viewBox="0 0 24 24"><ellipse cx="9" cy="6.2" rx="2" ry="4.8"/><ellipse cx="15" cy="6.2" rx="2" ry="4.8"/><ellipse cx="12" cy="15.8" rx="6.4" ry="5.8"/><circle cx="10" cy="15.2" r="1.6"/><circle cx="14" cy="15.2" r="1.6"/><path d="M12 17.2v1M10.4 18.4a2 2 0 0 0 3.2 0"/></symbol>
+  <symbol id="i-dragon" viewBox="0 0 24 24"><path d="M3.4 13.4c2.6-.8 4 .8 4.6 2.8"/><path d="M20.6 13.4c-2.6-.8-4 .8-4.6 2.8"/><path d="M8.8 10.2 7 5.8l3.2.8"/><path d="M15.2 10.2 17 5.8l-3.2.8"/><ellipse cx="12" cy="14.6" rx="6.8" ry="5.8"/><circle cx="9.8" cy="14" r="1.6"/><circle cx="14.2" cy="14" r="1.6"/><path d="M9.4 17.4a4 4 0 0 0 5.2 0"/></symbol>
+</svg>
+
+<script>
+/* ==========================================================
+   闪闪成长计划 · 单页应用脚本
+   模块：① 常量数据 ② 状态与存档 ③ 规则运算 ④ 渲染 ⑤ 事件
+   ========================================================== */
+
+/* ================= ① 常量数据 ================= */
+const SAVE_KEY = 'ai-cat-save-v1';
+const GOAL = 20;                 // 每项成长值满多少分算一级
+const STAY_LIMIT_BASE = true;    // 每日上限默认开启
+
+const GROWTH = [
+  { key:'mood',   name:'心情健康', color:'#FF8FA3', icon:'i-smile', tip:'开心、被陪伴' },
+  { key:'food',   name:'食物充足', color:'#FFAE55', icon:'i-bowl',  tip:'吃得好饱' },
+  { key:'clean',  name:'卫生值',   color:'#5FCFAF', icon:'i-drop',  tip:'干干净净' },
+  { key:'health', name:'身体健康', color:'#6FA8F5', icon:'i-paw',   tip:'有力气、长得壮' }
+];
+
+const ACTIONS = [
+  { key:'polite',  name:'有礼貌',       icon:'i-heart',  color:'#FF8FA3', kind:'one',    pts:20, limit:3,   unit:'次' },
+  { key:'exercise',name:'运动',         icon:'i-run',    color:'#FFAE55', kind:'minute', ptsPer10:10, limit:120 },
+  { key:'study',   name:'学习',         icon:'i-book',   color:'#6FA8F5', kind:'minute', ptsPer10:10, limit:120 },
+  { key:'toilet',  name:'自己上厕所',   icon:'i-toilet', color:'#5FCFAF', kind:'one',    pts:10, limit:3,   unit:'次' },
+  { key:'labor',   name:'劳动',         icon:'i-broom',  color:'#B98AE8', kind:'minute', ptsPer10:10, limit:120 },
+  { key:'beauty',  name:'形体美',       icon:'i-pose',   color:'#F5A25D', kind:'one',    pts:10, limit:3,   unit:'次' },
+  { key:'eyegaze', name:'说话看人眼睛', icon:'i-eye',    color:'#54B8D6', kind:'one',    pts:1,  limit:10,  unit:'次' }
+];
+
+const PENALTIES = [
+  { key:'rude',  name:'没礼貌',         icon:'i-frown',  color:'#E8756A', pts:-5 },
+  { key:'avoid', name:'说话不看人眼睛', icon:'i-eyeoff', color:'#C8926A', pts:-1 }
+];
+
+/* 积分商店：cost 花多少积分，add 给某项成长值加多少分 */
+const SHOP = [
+  { id:'m1', g:'mood',   name:'抱抱闪闪',     cost:1,  add:1 },
+  { id:'m2', g:'mood',   name:'毛线球',       cost:2,  add:2 },
+  { id:'m3', g:'mood',   name:'逗猫棒',       cost:3,  add:3 },
+  { id:'m4', g:'mood',   name:'一起玩游戏',   cost:4,  add:4 },
+  { id:'m5', g:'mood',   name:'小猫玩具',     cost:5,  add:5 },
+  { id:'m6', g:'mood',   name:'芭比娃娃',     cost:10, add:10 },
+  { id:'m7', g:'mood',   name:'柔软猫窝',     cost:15, add:8 },
+  { id:'m8', g:'mood',   name:'生日小派对',   cost:20, add:10 },
+
+  { id:'f1', g:'food',   name:'小鱼干',       cost:2,  add:2 },
+  { id:'f2', g:'food',   name:'猫条',         cost:3,  add:3 },
+  { id:'f3', g:'food',   name:'猫草',         cost:4,  add:4 },
+  { id:'f4', g:'food',   name:'猫粮',         cost:5,  add:5 },
+  { id:'f5', g:'food',   name:'猫罐头',       cost:8,  add:8 },
+  { id:'f6', g:'food',   name:'奶油蛋糕',     cost:10, add:10 },
+  { id:'f7', g:'food',   name:'三文鱼刺身',   cost:15, add:8 },
+  { id:'f8', g:'food',   name:'豪华大餐',     cost:20, add:10 },
+
+  { id:'c1', g:'clean',  name:'洗洗脸',       cost:2,  add:2 },
+  { id:'c2', g:'clean',  name:'梳毛',         cost:3,  add:3 },
+  { id:'c3', g:'clean',  name:'刷刷小牙',     cost:4,  add:4 },
+  { id:'c4', g:'clean',  name:'剪指甲',       cost:5,  add:5 },
+  { id:'c5', g:'clean',  name:'香香喷雾',     cost:5,  add:5 },
+  { id:'c6', g:'clean',  name:'换猫砂',       cost:6,  add:6 },
+  { id:'c7', g:'clean',  name:'泡泡浴',       cost:10, add:10 },
+  { id:'c8', g:'clean',  name:'全套护理',     cost:20, add:10 },
+
+  { id:'h1', g:'health', name:'喝牛奶',       cost:3,  add:3 },
+  { id:'h2', g:'health', name:'晒太阳',       cost:4,  add:4 },
+  { id:'h3', g:'health', name:'睡个好觉',     cost:4,  add:4 },
+  { id:'h4', g:'health', name:'出门散步',     cost:5,  add:5 },
+  { id:'h5', g:'health', name:'跳跳操',       cost:6,  add:6 },
+  { id:'h6', g:'health', name:'打疫苗',       cost:8,  add:8 },
+  { id:'h7', g:'health', name:'做体检',       cost:10, add:10 },
+  { id:'h8', g:'health', name:'健身训练',     cost:20, add:10 }
+];
+
+/* 班级花名册（47 人，按家长提供顺序） */
+const ROSTER = ['艾郭伊含','张麦','卢冠霖','白墨宸','崔凯文','王翊赫','徐君泽','柳博予','毕添宇','蒋宇麒','梁梓墨','张继文','张广宇','季帅丞','张赫煊','李卓宸','刘昱呈','马易安','李庆一','李睿哲','张钧皓','张羽承','辛易航','梁梓茗','韩昀志','许祺','宫藤夏','佟佳盈','高清馨','王紫祎','杨壹然','张益维','佟尚恩','姜一凡','孟芸萱','景若岚','金静姝','孙若灵','柳奕然','庄梓菁','王钰瑶','王卿竹','万可芯','袁佳钰','罗婉芸','刘佳佳','王嘉赢'];
+const ME = '高清馨';
+
+/* ================= ② 状态与存档 ================= */
+function pad2(n){ return String(n).padStart(2,'0'); }
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+}
+function clockNow(){
+  const d = new Date();
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+let state = null;
+
+function emptyUsed(){
+  const u = {};
+  ACTIONS.forEach(a => { u[a.key] = 0; });
+  return u;
+}
+
+/* 班级其他小朋友的固定积分表（46 人，高清馨不在内）
+   前 9 名高于 226 分，第 10 名留给高清馨 */
+const RIVAL_SCORES = [
+  ['毕添宇', 620], ['佟佳盈', 560], ['王紫祎', 505], ['孟芸萱', 448], ['金静姝', 396],
+  ['孙若灵', 350], ['庄梓菁', 312], ['柳奕然', 278], ['王钰瑶', 248],
+  ['王卿竹', 214], ['姜一凡', 205], ['张麦', 198], ['景若岚', 190], ['李睿哲', 183],
+  ['宫藤夏', 176], ['万可芯', 168], ['白墨宸', 161], ['徐君泽', 155], ['袁佳钰', 148],
+  ['梁梓墨', 142], ['张益维', 136], ['柳博予', 130], ['罗婉芸', 124], ['崔凯文', 118],
+  ['杨壹然', 112], ['王翊赫', 106], ['佟尚恩', 100], ['蒋宇麒', 94], ['刘佳佳', 88],
+  ['季帅丞', 82], ['梁梓茗', 76], ['张继文', 70], ['韩昀志', 65], ['张广宇', 60],
+  ['许祺', 55], ['张赫煊', 50], ['辛易航', 45], ['李卓宸', 40], ['马易安', 36],
+  ['刘昱呈', 32], ['李庆一', 28], ['张钧皓', 24], ['张羽承', 20], ['艾郭伊含', 16],
+  ['卢冠霖', 12], ['王嘉赢', 8]
+];
+
+/* 按积分推算宠物等级，让等级和分数看起来自洽 */
+function levelByScore(total){
+  return Math.min(9, Math.max(1, Math.floor(total / 80) + 1));
+}
+
+function makeRivals(){
+  return RIVAL_SCORES.map(([name, total]) => ({
+    name: name,
+    petType: name === '毕添宇' ? 'dragon' : 'rabbit',
+    level: levelByScore(total),
+    total: total
+  }));
+}
+
+function defaultState(){
+  return {
+    version: 1,
+    pet: { name:'闪闪', level:1, growth:{ mood:0, food:0, clean:0, health:0 } },
+    pts: { avail:0, total:0 },
+    today: { date: todayKey(), used: emptyUsed(), earned: 0 },
+    log: [],
+    rivals: makeRivals(),
+    rivalsV: 2,
+    settings: { limitOn: STAY_LIMIT_BASE },
+    seq: 0,
+    bestLevel: 1
+  };
+}
+
+function normalize(s){
+  const base = defaultState();
+  if (!s || typeof s !== 'object') return base;
+  s.version = s.version || 1;
+  s.pet = s.pet || base.pet;
+  s.pet.name = s.pet.name || '闪闪';
+  s.pet.level = Math.max(1, Number(s.pet.level) || 1);
+  s.pet.growth = s.pet.growth || {};
+  GROWTH.forEach(g => {
+    if (!Number.isFinite(+s.pet.growth[g.key])) s.pet.growth[g.key] = 0;
+    else s.pet.growth[g.key] = +s.pet.growth[g.key];
+  });
+  s.pts = s.pts || { avail:0, total:0 };
+  s.pts.avail = Math.max(0, Number(s.pts.avail) || 0);
+  s.pts.total = Math.max(0, Number(s.pts.total) || 0);
+  s.today = s.today || { date: todayKey(), used: {}, earned: 0 };
+  if (s.today.date !== todayKey()) {
+    s.today = { date: todayKey(), used: emptyUsed(), earned: 0 };
+  }
+  s.today.used = Object.assign(emptyUsed(), s.today.used || {});
+  s.today.earned = Number(s.today.earned) || 0;
+  s.log = Array.isArray(s.log) ? s.log : [];
+  /* 榜单数据升级到第 2 版（固定积分表），旧存档自动换成新表，宠物和积分不动 */
+  s.rivalsV = Number(s.rivalsV) || 1;
+  if (s.rivalsV < 2 || !Array.isArray(s.rivals) || s.rivals.length !== 46) {
+    s.rivals = makeRivals();
+    s.rivalsV = 2;
+  }
+  s.settings = Object.assign({ limitOn: STAY_LIMIT_BASE }, s.settings || {});
+  s.seq = Number(s.seq) || 0;
+  s.bestLevel = Math.max(Number(s.bestLevel) || 1, s.pet.level);
+  return s;
+}
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return defaultState();
+    return normalize(JSON.parse(raw));
+  } catch (e) {
+    console.warn('存档读取失败，使用新存档', e);
+    return defaultState();
+  }
+}
+
+function saveState(){
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('存档失败', e);
+    toast('存档写入失败，请检查浏览器存储权限', 'warn');
+  }
+}
+
+/* ================= ③ 规则运算 ================= */
+let toastTimer = null;
+function toast(msg, type){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 2000);
+}
+
+let audioCtx = null;
+function sound(kind){
+  try {
+    if (!audioCtx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      audioCtx = new C();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (kind === 'level') {
+      [[523,0],[659,.13],[784,.26],[1046,.4]].forEach(([f,d]) => playNote(f,.28,d,'sine'));
+    } else if (kind === 'good') {
+      playNote(720,.16,0,'sine');
+      playNote(960,.18,.1,'sine');
+    } else {
+      playNote(330,.18,0,'triangle');
+    }
+  } catch (e) { /* 静默失败 */ }
+}
+function playNote(freq, dur, delay, type){
+  const ctx = audioCtx;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type || 'sine';
+  o.frequency.value = freq;
+  o.connect(g); g.connect(ctx.destination);
+  const t0 = ctx.currentTime + (delay || 0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(0.14, t0 + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.start(t0); o.stop(t0 + dur + 0.03);
+}
+
+function pushLog(delta, label, meta){
+  state.seq += 1;
+  state.log.unshift({
+    id: state.seq, t: clockNow(), d: delta, label: label, meta: meta || null, undone: false
+  });
+  if (state.log.length > 60) state.log.length = 60;
+}
+
+function grantPoints(pts, label, meta){
+  state.pts.avail += pts;
+  state.pts.total += pts;
+  state.today.earned += pts;
+  pushLog(pts, label, meta);
+}
+
+function actOne(key){
+  const a = ACTIONS.find(x => x.key === key);
+  if (!a) return;
+  const used = state.today.used[key] || 0;
+  if (state.settings.limitOn && used >= a.limit) {
+    toast('今天「' + a.name + '」已经记满 ' + a.limit + a.unit + ' 啦，明天继续');
+    sound('bad');
+    return;
+  }
+  state.today.used[key] = used + 1;
+  grantPoints(a.pts, a.name, { key: key, step: 1 });
+  saveState(); renderAll();
+  toast(a.name + ' +' + a.pts + ' 分', 'good');
+  sound('good');
+}
+
+function actMinutes(key, rawMinutes){
+  const a = ACTIONS.find(x => x.key === key);
+  if (!a) return;
+  let minutes = Math.floor(Number(rawMinutes) || 0);
+  if (minutes <= 0) { toast('先填上做了几分钟'); return; }
+
+  const prev = state.today.used[key] || 0;
+  if (state.settings.limitOn && prev >= a.limit) {
+    toast('今天「' + a.name + '」已经记满 ' + a.limit + ' 分钟啦');
+    return;
+  }
+  let next = prev + minutes;
+  if (state.settings.limitOn) next = Math.min(next, a.limit);
+  const added = next - prev;
+  if (added <= 0) { toast('今天「' + a.name + '」已经记满啦'); return; }
+
+  state.today.used[key] = next;
+  const pts = (Math.floor(next / 10) - Math.floor(prev / 10)) * a.ptsPer10;
+  if (pts > 0) {
+    grantPoints(pts, a.name + ' ' + added + ' 分钟', { key: key, minutes: added });
+    saveState(); renderAll();
+    toast(a.name + ' 记了 ' + added + ' 分钟，+' + pts + ' 分', 'good');
+    sound('good');
+  } else {
+    saveState(); renderAll();
+    toast('先记着，凑够 10 分钟就有 ' + a.ptsPer10 + ' 分');
+  }
+}
+
+function actPenalty(key){
+  const p = PENALTIES.find(x => x.key === key);
+  if (!p) return;
+  const real = Math.min(state.pts.avail, Math.abs(p.pts));
+  state.pts.avail -= real;
+  pushLog(-real, p.name, { key: key, penalty: true });
+  saveState(); renderAll();
+  if (real > 0) toast('记下提醒：' + p.name + ' -' + real + ' 分。没关系，下次记得哦', 'warn');
+  else toast('记下提醒：' + p.name + '。积分正好用完，这次不额外扣');
+  sound('bad');
+}
+
+function buy(id){
+  const item = SHOP.find(x => x.id === id);
+  if (!item) return;
+  const g = GROWTH.find(x => x.key === item.g);
+  if (state.pts.avail < item.cost) {
+    toast('积分还不够，再攒一点吧', 'warn');
+    sound('bad');
+    return;
+  }
+  state.pts.avail -= item.cost;
+  state.pet.growth[item.g] += item.add;
+  pushLog(-item.cost, '买「' + item.name + '」→ ' + g.name + ' +' + item.add, { shop: true });
+  const ups = settleLevels();
+  saveState(); renderAll();
+  toast(item.name + ' 买好啦，' + g.name + ' +' + item.add, 'good');
+  if (ups) { showLevelUp(); sound('level'); }
+  else sound('good');
+}
+
+/* 结算升级：四项都 ≥20 就升一级，每项扣掉 20，超出的分数留下 */
+function settleLevels(){
+  let ups = 0;
+  while (GROWTH.every(g => state.pet.growth[g.key] >= GOAL)) {
+    GROWTH.forEach(g => { state.pet.growth[g.key] -= GOAL; });
+    state.pet.level += 1;
+    ups += 1;
+    if (ups > 30) break;
+  }
+  if (ups > 0) state.bestLevel = Math.max(state.bestLevel, state.pet.level);
+  return ups;
+}
+
+function undoLog(id){
+  const it = state.log.find(x => x.id === id && !x.undone);
+  if (!it) return;
+  if (it.d > 0) {
+    state.pts.avail = Math.max(0, state.pts.avail - it.d);
+    state.pts.total = Math.max(0, state.pts.total - it.d);
+    state.today.earned = Math.max(0, state.today.earned - it.d);
+  } else {
+    state.pts.avail += -it.d;
+  }
+  const m = it.meta || {};
+  if (m.key && state.today.used[m.key] !== undefined) {
+    const back = m.minutes || m.step || 0;
+    state.today.used[m.key] = Math.max(0, state.today.used[m.key] - back);
+  }
+  it.undone = true;
+  saveState(); renderAll();
+  toast('已撤销这一条');
+}
+
+/* ================= ④ 渲染 ================= */
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+}
+
+function renderPet(){
+  const lv = state.pet.level;
+  document.getElementById('lvText').textContent = lv;
+  const pet = document.getElementById('petSvg');
+  pet.dataset.level = Math.min(lv, 5);
+  const rules = {
+    '.d-bow':  lv >= 2,
+    '.d-scarf': lv >= 3,
+    '.d-cape': lv >= 4,
+    '.d-crown': lv >= 4
+  };
+  Object.keys(rules).forEach(sel => {
+    const node = pet.querySelector(sel);
+    if (node) node.classList.toggle('on', rules[sel]);
+  });
+  const halo = pet.querySelector('.p-halo');
+  if (halo) halo.classList.toggle('on', lv >= 5);
+
+  const eyes = pet.querySelector('.p-eyes');
+  if (eyes) {
+    const k = 1 + Math.min(lv - 1, 4) * 0.055;
+    eyes.style.transformOrigin = '200px 158px';
+    eyes.style.transform = 'scale(' + k + ')';
+  }
+  const tail = pet.querySelector('.p-tail');
+  if (tail) tail.style.opacity = '1';
+}
+
+function renderStrip(){
+  document.getElementById('ptsAvail').textContent = state.pts.avail;
+  document.getElementById('ptsToday').textContent = '+' + state.today.earned;
+  document.getElementById('ptsTotal').textContent = state.pts.total;
+}
+
+function renderGrowth(){
+  const wrap = document.getElementById('growthList');
+  wrap.innerHTML = GROWTH.map(g => {
+    const v = state.pet.growth[g.key];
+    const pct = Math.min(100, (v / GOAL) * 100);
+    const over = v > GOAL ? v - GOAL : 0;
+    return '<div class="growth">' +
+      '<div class="g-top">' +
+        '<span class="g-dot" style="--c:' + g.color + '"></span>' +
+        '<span class="g-name">' + g.name + '</span>' +
+        (over ? '<span class="g-over">多 ' + over + ' 分</span>' : '') +
+        '<span class="g-num">' + v + '<i>/' + GOAL + '</i></span>' +
+      '</div>' +
+      '<div class="g-bar' + (v >= GOAL ? ' full' : '') + '">' +
+        '<div class="fill" style="--c:' + g.color + ';width:' + pct + '%"></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+let shopTab = 'mood';
+function renderShop(){
+  const tabs = document.getElementById('shopTabs');
+  tabs.innerHTML = GROWTH.map(g =>
+    '<button class="shop-tab' + (shopTab === g.key ? ' active' : '') + '" data-tab="' + g.key + '" style="--c:' + g.color + '">' +
+      '<svg class="ic" viewBox="0 0 24 24"><use href="#' + g.icon + '" xlink:href="#' + g.icon + '"/></svg>' +
+      g.name +
+    '</button>'
+  ).join('');
+
+  const g = GROWTH.find(x => x.key === shopTab);
+  const items = SHOP.filter(x => x.g === shopTab);
+  document.getElementById('shopGrid').innerHTML = items.map(it => {
+    const locked = state.pts.avail < it.cost;
+    return '<button class="item' + (locked ? ' locked' : '') + '" data-buy="' + it.id + '" style="--c:' + g.color + '">' +
+      '<span class="item-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#' + g.icon + '" xlink:href="#' + g.icon + '"/></svg></span>' +
+      '<span class="item-name">' + it.name + '</span>' +
+      '<span class="item-meta">' +
+        '<span class="item-cost"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:14px;color:#C9A227"><use href="#i-coin" xlink:href="#i-coin"/></svg>' + it.cost + '</span>' +
+        '<span class="item-add">成长 +' + it.add + '</span>' +
+      '</span>' +
+      (locked ? '<span class="unlock">积分还不够</span>' : '') +
+    '</button>';
+  }).join('');
+}
+
+function rankRows(){
+  const all = state.rivals.map(r => ({ name: r.name, petType: r.petType, level: r.level, total: r.total, isMe: false }));
+  all.push({ name: ME, petType: 'cat', level: state.pet.level, total: state.pts.total, isMe: true });
+  /* 以累计积分排名，同分再比宠物等级 */
+  all.sort((a, b) => (b.total - a.total) || (b.level - a.level) || (a.name < b.name ? -1 : 1));
+  return all;
+}
+
+function renderRank(){
+  const rows = rankRows();
+  const idx = rows.findIndex(r => r.isMe);
+  const me = rows[idx];
+  document.getElementById('rkMe').innerHTML = '<small>第 </small>' + (idx + 1);
+  document.getElementById('rkPet').textContent = 'Lv.' + state.pet.level;
+  const gapBox = document.getElementById('rkGap');
+  if (idx === 0) {
+    gapBox.innerHTML = '全班第一';
+  } else {
+    const prev = rows[idx - 1];
+    const gap = prev.total - me.total;
+    gapBox.innerHTML = gap > 0 ? (gap + ' <small>分</small>') : '分数相同';
+  }
+
+  const icons = { cat: 'i-paw', dragon: 'i-dragon', rabbit: 'i-rabbit' };
+  document.getElementById('rankList').innerHTML = rows.map((r, i) => {
+    const medal = i < 3 ? ' m' + (i + 1) : '';
+    const petCls = r.isMe ? 'cat' : r.petType;
+    const icon = icons[petCls] || 'i-paw';
+    return '<li class="rank-row' + (r.isMe ? ' me' : '') + '">' +
+      '<div class="rk' + medal + '">' + (i + 1) + '</div>' +
+      '<div class="rank-mid">' +
+        '<div class="rank-pet ' + petCls + '"><svg class="ic" viewBox="0 0 24 24"><use href="#' + icon + '" xlink:href="#' + icon + '"/></svg></div>' +
+        '<div class="rank-name">' + esc(r.name) + (r.isMe ? '<em>我的闪闪</em>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rank-right">' +
+        '<span class="rank-lv">Lv.' + r.level + '</span>' +
+        '<span class="rank-petname">' + r.total + ' 分</span>' +
+      '</div>' +
+    '</li>';
+  }).join('');
+}
+
+function renderParent(){
+  const grid = document.getElementById('actGrid');
+  grid.innerHTML = ACTIONS.filter(a => a.kind === 'one').map(a => {
+    const used = state.today.used[a.key] || 0;
+    const dim = state.settings.limitOn && used >= a.limit;
+    const sub = state.settings.limitOn ? ('今天 ' + used + '/' + a.limit + a.unit) : ('按' + a.unit + '记');
+    return '<button class="act-btn' + (dim ? ' dim' : '') + '" data-act="' + a.key + '" style="--c:' + a.color + '">' +
+      '<span class="act-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#' + a.icon + '" xlink:href="#' + a.icon + '"/></svg></span>' +
+      '<span class="act-txt"><b>' + a.name + '</b><span>' + sub + '</span></span>' +
+      '<span class="act-val plus">+' + a.pts + '</span>' +
+    '</button>';
+  }).join('');
+
+  document.getElementById('minuteRows').innerHTML = ACTIONS.filter(a => a.kind === 'minute').map(a => {
+    const used = state.today.used[a.key] || 0;
+    return '<div class="minute-row" style="--c:' + a.color + '">' +
+      '<span class="act-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#' + a.icon + '" xlink:href="#' + a.icon + '"/></svg></span>' +
+      '<span class="nm">' + a.name + '</span>' +
+      '<input class="minute-in" id="min-' + a.key + '" type="number" inputmode="numeric" min="0" max="' + a.limit + '" step="5" placeholder="0" aria-label="' + a.name + '分钟数">' +
+      '<span class="unit">分钟</span>' +
+      '<button class="mini-btn" data-min="' + a.key + '">记入</button>' +
+      '<span class="est">今日 ' + used + '′</span>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('penaltyGrid').innerHTML = PENALTIES.map(p =>
+    '<button class="act-btn" data-pen="' + p.key + '" style="--c:' + p.color + '">' +
+      '<span class="act-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#' + p.icon + '" xlink:href="#' + p.icon + '"/></svg></span>' +
+      '<span class="act-txt"><b>' + p.name + '</b><span>轻轻提醒一下</span></span>' +
+      '<span class="act-val minus">' + p.pts + '</span>' +
+    '</button>'
+  ).join('');
+
+  renderLog();
+
+  const sw = document.getElementById('limitSwitch');
+  sw.classList.toggle('on', state.settings.limitOn);
+}
+
+function renderLog(){
+  const wrap = document.getElementById('logList');
+  if (!state.log.length) {
+    wrap.innerHTML = '<div class="log-empty">还没有记录。点上面的按钮开始吧</div>';
+    return;
+  }
+  wrap.innerHTML = state.log.slice(0, 12).map(it =>
+    '<div class="log-row">' +
+      '<span class="lt">' + it.t + '</span>' +
+      '<span class="lm"' + (it.undone ? ' style="text-decoration:line-through;opacity:.45"' : '') + '>' + esc(it.label) + '</span>' +
+      '<span class="lv2 ' + (it.d > 0 ? 'plus' : 'minus') + '">' + (it.d > 0 ? '+' : '') + it.d + '</span>' +
+      (it.undone || (it.meta && it.meta.shop)
+        ? '<span style="width:28px"></span>'
+        : '<button class="log-undo" data-undo="' + it.id + '" aria-label="撤销"><svg class="ic" viewBox="0 0 24 24"><use href="#i-undo" xlink:href="#i-undo"/></svg></button>') +
+    '</div>'
+  ).join('');
+}
+
+function renderAll(){
+  renderPet(); renderStrip(); renderGrowth(); renderShop(); renderRank(); renderParent();
+}
+
+/* ================= 升级与庆祝 ================= */
+function showLevelUp(){
+  document.getElementById('luLv').textContent = state.pet.level;
+  document.getElementById('levelup').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  celebrate();
+}
+
+function celebrate(){
+  const stage = document.getElementById('stage');
+  stage.classList.add('celebrate');
+  setTimeout(() => stage.classList.remove('celebrate'), 1000);
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark fly';
+    const ang = (Math.PI * 2 / 14) * i + (Math.random() * 0.4 - 0.2);
+    const dist = 86 + Math.random() * 74;
+    s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+    s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+    s.style.setProperty('--rot', Math.round(Math.random() * 360 - 180) + 'deg');
+    s.style.animationDelay = (i * 0.02).toFixed(2) + 's';
+    s.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-star" xlink:href="#i-star"/></svg>';
+    stage.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+
+/* ================= ⑤ 事件 ================= */
+function switchView(name){
+  Array.prototype.forEach.call(document.querySelectorAll('.view'), v => {
+    v.hidden = (v.id !== 'view-' + name);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), b => {
+    b.classList.toggle('active', b.dataset.view === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openSheet(){
+  document.getElementById('parentSheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderParent();
+}
+function closeSheet(){
+  document.getElementById('parentSheet').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function exportData(){
+  try {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '闪闪成长计划-存档-' + todayKey() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast('存档已经导出');
+  } catch (e) { toast('导出失败，稍后再试', 'warn'); }
+}
+
+function importData(){
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const obj = JSON.parse(String(r.result));
+        if (!obj || !obj.pet) throw new Error('bad');
+        state = normalize(obj);
+        saveState(); renderAll();
+        toast('存档导入成功', 'good');
+      } catch (e) { toast('这个文件读不出来，换一个试试', 'warn'); }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+function resetAll(){
+  if (!window.confirm('确定要清空所有记录，从 1 级重新开始吗？')) return;
+  state = defaultState();
+  saveState(); renderAll();
+  toast('已经重新开始啦');
+}
+
+function bind(){
+  /* 底部页签 & 去商店 */
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('.tab-btn');
+    if (tab) { switchView(tab.dataset.view); return; }
+
+    const goShop = e.target.closest('#goShop');
+    if (goShop) { switchView('shop'); return; }
+
+    const shopTabBtn = e.target.closest('[data-tab]');
+    if (shopTabBtn) { shopTab = shopTabBtn.dataset.tab; renderShop(); return; }
+
+    const buyBtn = e.target.closest('[data-buy]');
+    if (buyBtn) { buy(buyBtn.dataset.buy); return; }
+
+    const actBtn = e.target.closest('[data-act]');
+    if (actBtn) { actOne(actBtn.dataset.act); return; }
+
+    const minBtn = e.target.closest('[data-min]');
+    if (minBtn) {
+      const key = minBtn.dataset.min;
+      const inp = document.getElementById('min-' + key);
+      actMinutes(key, inp ? inp.value : 0);
+      if (inp) inp.value = '';
+      const again = document.getElementById('min-' + key);
+      if (again) again.value = '';
+      return;
+    }
+
+    const penBtn = e.target.closest('[data-pen]');
+    if (penBtn) { actPenalty(penBtn.dataset.pen); return; }
+
+    const undoBtn = e.target.closest('[data-undo]');
+    if (undoBtn) { undoLog(Number(undoBtn.dataset.undo)); return; }
+
+    if (e.target.closest('#closeSheet')) { closeSheet(); return; }
+    if (e.target.closest('#luBtn')) {
+      document.getElementById('levelup').classList.remove('open');
+      document.body.style.overflow = '';
+      return;
+    }
+    if (e.target.closest('#exportBtn')) { exportData(); return; }
+    if (e.target.closest('#importBtn')) { importData(); return; }
+    if (e.target.closest('#resetBtn')) { resetAll(); return; }
+    if (e.target.closest('#limitSwitch')) {
+      state.settings.limitOn = !state.settings.limitOn;
+      saveState(); renderParent();
+      toast(state.settings.limitOn ? '每日上限已开启' : '每日上限已关闭，可以随便记');
+      return;
+    }
+  });
+
+  /* 点遮罩关闭面板 */
+  document.getElementById('parentSheet').addEventListener('click', e => {
+    if (e.target.id === 'parentSheet') closeSheet();
+  });
+
+  /* 家长入口：长按 0.9 秒 */
+  const gear = document.getElementById('gearBtn');
+  let holdTimer = null;
+  const startHold = () => {
+    gear.classList.add('holding');
+    holdTimer = setTimeout(() => {
+      gear.classList.remove('holding');
+      openSheet();
+    }, 900);
+  };
+  const cancelHold = () => {
+    clearTimeout(holdTimer);
+    gear.classList.remove('holding');
+  };
+  gear.addEventListener('pointerdown', startHold);
+  gear.addEventListener('pointerup', cancelHold);
+  gear.addEventListener('pointerleave', cancelHold);
+  gear.addEventListener('pointercancel', cancelHold);
+  gear.addEventListener('click', () => {
+    if (!document.getElementById('parentSheet').classList.contains('open')) {
+      toast('家长操作台：长按这个按钮 1 秒进入');
+    }
+  });
+
+  /* 回车直接提交分钟数 */
+  document.getElementById('minuteRows').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.classList.contains('minute-in')) {
+      const key = e.target.id.replace('min-', '');
+      actMinutes(key, e.target.value);
+      const inp = document.getElementById('min-' + key);
+      if (inp) inp.value = '';
+    }
+  });
+}
+
+/* ================= 启动 ================= */
+function init(){
+  state = loadState();
+  saveState();
+  bingGuard();
+  bind();
+  renderAll();
+  switchView('pet');
+
+  /* 跨天自动重置每日计数 */
+  setInterval(() => {
+    if (state.today.date !== todayKey()) {
+      state.today = { date: todayKey(), used: emptyUsed(), earned: 0 };
+      saveState(); renderAll();
+      toast('新的一天开始啦，今天也要加油');
+    }
+  }, 60000);
+}
+
+/* 防止旧版浏览器缺 closest 时整页失效 */
+function bingGuard(){
+  if (!Element.prototype.closest) {
+    Element.prototype.closest = function (sel) {
+      let n = this;
+      while (n && n.nodeType === 1) {
+        if (n.matches(sel)) return n;
+        n = n.parentElement;
+      }
+      return null;
+    };
+  }
+}
+
+init();
+</script>
+
+</body>
+</html>

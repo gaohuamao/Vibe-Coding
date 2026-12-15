@@ -14,3 +14,10 @@ credentials.json
 .npmrc
 .aws/
 .ssh/
+
+# 第三方仓库克隆
+erpnext/
+frappe/
+
+# Trae HTML 分享打包产物
+.trae-html-share-packages/
